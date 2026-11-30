@@ -1,0 +1,1902 @@
+[
+  {
+    "rank": 1,
+    "song_title": "Blinding Lights",
+    "artist": {
+      "name": "The Weeknd",
+      "country": "Canada"
+    },
+    "release_year": 2019,
+    "primary_genre": "Synth-Pop",
+    "is_explicit": false,
+    "streams_billions": 5.26,
+    "audio_features": {
+      "bpm": 171,
+      "danceability": 0.51,
+      "energy": 0.8,
+      "valence": 0.33,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 2,
+    "song_title": "Shape of You",
+    "artist": {
+      "name": "Ed Sheeran",
+      "country": "UK"
+    },
+    "release_year": 2017,
+    "primary_genre": "Pop/Dancehall",
+    "is_explicit": false,
+    "streams_billions": 4.9,
+    "audio_features": {
+      "bpm": 96,
+      "danceability": 0.83,
+      "energy": 0.65,
+      "valence": 0.93,
+      "acousticness": 0.08
+    }
+  },
+  {
+    "rank": 3,
+    "song_title": "Someone You Loved",
+    "artist": {
+      "name": "Lewis Capaldi",
+      "country": "UK"
+    },
+    "release_year": 2018,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 4.05,
+    "audio_features": {
+      "bpm": 77,
+      "danceability": 0.6,
+      "energy": 0.45,
+      "valence": 0.42,
+      "acousticness": 0.29
+    }
+  },
+  {
+    "rank": 4,
+    "song_title": "Sunflower",
+    "artist": {
+      "name": "Post Malone & Swae Lee",
+      "country": "USA"
+    },
+    "release_year": 2018,
+    "primary_genre": "Hip-Hop/Pop",
+    "is_explicit": false,
+    "streams_billions": 3.98,
+    "audio_features": {
+      "bpm": 93,
+      "danceability": 0.76,
+      "energy": 0.49,
+      "valence": 0.84,
+      "acousticness": 0.15
+    }
+  },
+  {
+    "rank": 5,
+    "song_title": "One Dance",
+    "artist": {
+      "name": "Drake",
+      "country": "Canada"
+    },
+    "release_year": 2016,
+    "primary_genre": "Afrobeats/Pop",
+    "is_explicit": false,
+    "streams_billions": 3.92,
+    "audio_features": {
+      "bpm": 100,
+      "danceability": 0.79,
+      "energy": 0.62,
+      "valence": 0.68,
+      "acousticness": 0.09
+    }
+  },
+  {
+    "rank": 6,
+    "song_title": "Stay",
+    "artist": {
+      "name": "The Kid LAROI & Justin Bieber",
+      "country": "Australia"
+    },
+    "release_year": 2021,
+    "primary_genre": "Pop",
+    "is_explicit": true,
+    "streams_billions": 3.87,
+    "audio_features": {
+      "bpm": 170,
+      "danceability": 0.59,
+      "energy": 0.8,
+      "valence": 0.6,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 7,
+    "song_title": "Believer",
+    "artist": {
+      "name": "Imagine Dragons",
+      "country": "USA"
+    },
+    "release_year": 2017,
+    "primary_genre": "Alt Rock",
+    "is_explicit": false,
+    "streams_billions": 3.76,
+    "audio_features": {
+      "bpm": 125,
+      "danceability": 0.33,
+      "energy": 0.86,
+      "valence": 0.45,
+      "acousticness": 0.07
+    }
+  },
+  {
+    "rank": 8,
+    "song_title": "Rockstar",
+    "artist": {
+      "name": "Post Malone ft. 21 Savage",
+      "country": "USA"
+    },
+    "release_year": 2017,
+    "primary_genre": "Hip-Hop",
+    "is_explicit": true,
+    "streams_billions": 3.72,
+    "audio_features": {
+      "bpm": 159,
+      "danceability": 0.55,
+      "energy": 0.52,
+      "valence": 0.13,
+      "acousticness": 0.08
+    }
+  },
+  {
+    "rank": 9,
+    "song_title": "Dance Monkey",
+    "artist": {
+      "name": "Tones and I",
+      "country": "Australia"
+    },
+    "release_year": 2019,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 3.69,
+    "audio_features": {
+      "bpm": 98,
+      "danceability": 0.83,
+      "energy": 0.63,
+      "valence": 0.73,
+      "acousticness": 0.14
+    }
+  },
+  {
+    "rank": 10,
+    "song_title": "Happier",
+    "artist": {
+      "name": "Marshmello & Bastille",
+      "country": "USA/UK"
+    },
+    "release_year": 2018,
+    "primary_genre": "EDM/Pop",
+    "is_explicit": false,
+    "streams_billions": 3.65,
+    "audio_features": {
+      "bpm": 100,
+      "danceability": 0.62,
+      "energy": 0.82,
+      "valence": 0.96,
+      "acousticness": 0.02
+    }
+  },
+  {
+    "rank": 11,
+    "song_title": "Senorita",
+    "artist": {
+      "name": "Shawn Mendes & Camila Cabello",
+      "country": "Canada/Cuba"
+    },
+    "release_year": 2019,
+    "primary_genre": "Latin Pop",
+    "is_explicit": false,
+    "streams_billions": 3.62,
+    "audio_features": {
+      "bpm": 117,
+      "danceability": 0.75,
+      "energy": 0.74,
+      "valence": 0.75,
+      "acousticness": 0.14
+    }
+  },
+  {
+    "rank": 12,
+    "song_title": "Watermelon Sugar",
+    "artist": {
+      "name": "Harry Styles",
+      "country": "UK"
+    },
+    "release_year": 2019,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 3.58,
+    "audio_features": {
+      "bpm": 95,
+      "danceability": 0.55,
+      "energy": 0.82,
+      "valence": 0.74,
+      "acousticness": 0.12
+    }
+  },
+  {
+    "rank": 13,
+    "song_title": "Perfect",
+    "artist": {
+      "name": "Ed Sheeran",
+      "country": "UK"
+    },
+    "release_year": 2017,
+    "primary_genre": "Pop/Folk",
+    "is_explicit": false,
+    "streams_billions": 3.55,
+    "audio_features": {
+      "bpm": 95,
+      "danceability": 0.66,
+      "energy": 0.43,
+      "valence": 0.41,
+      "acousticness": 0.37
+    }
+  },
+  {
+    "rank": 14,
+    "song_title": "Levitating",
+    "artist": {
+      "name": "Dua Lipa",
+      "country": "UK"
+    },
+    "release_year": 2020,
+    "primary_genre": "Nu-Disco",
+    "is_explicit": false,
+    "streams_billions": 3.52,
+    "audio_features": {
+      "bpm": 103,
+      "danceability": 0.7,
+      "energy": 0.82,
+      "valence": 0.91,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 15,
+    "song_title": "Heat Waves",
+    "artist": {
+      "name": "Glass Animals",
+      "country": "UK"
+    },
+    "release_year": 2020,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 3.4,
+    "audio_features": {
+      "bpm": 80,
+      "danceability": 0.51,
+      "energy": 0.54,
+      "valence": 0.58,
+      "acousticness": 0.22
+    }
+  },
+  {
+    "rank": 16,
+    "song_title": "Bad Guy",
+    "artist": {
+      "name": "Billie Eilish",
+      "country": "USA"
+    },
+    "release_year": 2019,
+    "primary_genre": "Electropop",
+    "is_explicit": false,
+    "streams_billions": 3.37,
+    "audio_features": {
+      "bpm": 135,
+      "danceability": 0.7,
+      "energy": 0.43,
+      "valence": 0.56,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 17,
+    "song_title": "Drivers License",
+    "artist": {
+      "name": "Olivia Rodrigo",
+      "country": "USA"
+    },
+    "release_year": 2021,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 3.34,
+    "audio_features": {
+      "bpm": 73,
+      "danceability": 0.59,
+      "energy": 0.43,
+      "valence": 0.13,
+      "acousticness": 0.28
+    }
+  },
+  {
+    "rank": 18,
+    "song_title": "Circles",
+    "artist": {
+      "name": "Post Malone",
+      "country": "USA"
+    },
+    "release_year": 2019,
+    "primary_genre": "Pop Rap",
+    "is_explicit": false,
+    "streams_billions": 3.31,
+    "audio_features": {
+      "bpm": 121,
+      "danceability": 0.69,
+      "energy": 0.55,
+      "valence": 0.72,
+      "acousticness": 0.09
+    }
+  },
+  {
+    "rank": 19,
+    "song_title": "Memories",
+    "artist": {
+      "name": "Maroon 5",
+      "country": "USA"
+    },
+    "release_year": 2019,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 3.28,
+    "audio_features": {
+      "bpm": 91,
+      "danceability": 0.76,
+      "energy": 0.36,
+      "valence": 0.7,
+      "acousticness": 0.52
+    }
+  },
+  {
+    "rank": 20,
+    "song_title": "Shallow",
+    "artist": {
+      "name": "Lady Gaga & Bradley Cooper",
+      "country": "USA"
+    },
+    "release_year": 2018,
+    "primary_genre": "Pop/Country",
+    "is_explicit": false,
+    "streams_billions": 3.25,
+    "audio_features": {
+      "bpm": 96,
+      "danceability": 0.59,
+      "energy": 0.55,
+      "valence": 0.37,
+      "acousticness": 0.22
+    }
+  },
+  {
+    "rank": 21,
+    "song_title": "As It Was",
+    "artist": {
+      "name": "Harry Styles",
+      "country": "UK"
+    },
+    "release_year": 2022,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 3.22,
+    "audio_features": {
+      "bpm": 174,
+      "danceability": 0.52,
+      "energy": 0.73,
+      "valence": 0.36,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 22,
+    "song_title": "Dynamite",
+    "artist": {
+      "name": "BTS",
+      "country": "South Korea"
+    },
+    "release_year": 2020,
+    "primary_genre": "Pop/Funk",
+    "is_explicit": false,
+    "streams_billions": 3.19,
+    "audio_features": {
+      "bpm": 114,
+      "danceability": 0.74,
+      "energy": 0.77,
+      "valence": 0.74,
+      "acousticness": 0.01
+    }
+  },
+  {
+    "rank": 23,
+    "song_title": "Flowers",
+    "artist": {
+      "name": "Miley Cyrus",
+      "country": "USA"
+    },
+    "release_year": 2023,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 3.16,
+    "audio_features": {
+      "bpm": 118,
+      "danceability": 0.74,
+      "energy": 0.74,
+      "valence": 0.88,
+      "acousticness": 0.1
+    }
+  },
+  {
+    "rank": 24,
+    "song_title": "Counting Stars",
+    "artist": {
+      "name": "OneRepublic",
+      "country": "USA"
+    },
+    "release_year": 2013,
+    "primary_genre": "Pop Rock",
+    "is_explicit": false,
+    "streams_billions": 3.14,
+    "audio_features": {
+      "bpm": 122,
+      "danceability": 0.62,
+      "energy": 0.8,
+      "valence": 0.58,
+      "acousticness": 0.12
+    }
+  },
+  {
+    "rank": 25,
+    "song_title": "Lucid Dreams",
+    "artist": {
+      "name": "Juice WRLD",
+      "country": "USA"
+    },
+    "release_year": 2018,
+    "primary_genre": "Emo Rap",
+    "is_explicit": true,
+    "streams_billions": 3.11,
+    "audio_features": {
+      "bpm": 84,
+      "danceability": 0.51,
+      "energy": 0.49,
+      "valence": 0.22,
+      "acousticness": 0.07
+    }
+  },
+  {
+    "rank": 26,
+    "song_title": "Closer",
+    "artist": {
+      "name": "The Chainsmokers ft. Halsey",
+      "country": "USA"
+    },
+    "release_year": 2016,
+    "primary_genre": "EDM/Pop",
+    "is_explicit": true,
+    "streams_billions": 3.08,
+    "audio_features": {
+      "bpm": 95,
+      "danceability": 0.74,
+      "energy": 0.65,
+      "valence": 0.77,
+      "acousticness": 0.04
+    }
+  },
+  {
+    "rank": 27,
+    "song_title": "Calm Down",
+    "artist": {
+      "name": "Rema & Selena Gomez",
+      "country": "Nigeria/USA"
+    },
+    "release_year": 2022,
+    "primary_genre": "Afrobeats/Pop",
+    "is_explicit": false,
+    "streams_billions": 3.02,
+    "audio_features": {
+      "bpm": 106,
+      "danceability": 0.8,
+      "energy": 0.72,
+      "valence": 0.78,
+      "acousticness": 0.08
+    }
+  },
+  {
+    "rank": 28,
+    "song_title": "Anti-Hero",
+    "artist": {
+      "name": "Taylor Swift",
+      "country": "USA"
+    },
+    "release_year": 2022,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 2.99,
+    "audio_features": {
+      "bpm": 97,
+      "danceability": 0.64,
+      "energy": 0.58,
+      "valence": 0.47,
+      "acousticness": 0.1
+    }
+  },
+  {
+    "rank": 29,
+    "song_title": "Save Your Tears",
+    "artist": {
+      "name": "The Weeknd",
+      "country": "Canada"
+    },
+    "release_year": 2020,
+    "primary_genre": "Synth-Pop",
+    "is_explicit": false,
+    "streams_billions": 2.88,
+    "audio_features": {
+      "bpm": 118,
+      "danceability": 0.68,
+      "energy": 0.82,
+      "valence": 0.78,
+      "acousticness": 0.01
+    }
+  },
+  {
+    "rank": 30,
+    "song_title": "Die For You",
+    "artist": {
+      "name": "The Weeknd",
+      "country": "Canada"
+    },
+    "release_year": 2016,
+    "primary_genre": "R&B",
+    "is_explicit": false,
+    "streams_billions": 2.86,
+    "audio_features": {
+      "bpm": 95,
+      "danceability": 0.4,
+      "energy": 0.55,
+      "valence": 0.32,
+      "acousticness": 0.04
+    }
+  },
+  {
+    "rank": 31,
+    "song_title": "Lovely",
+    "artist": {
+      "name": "Billie Eilish & Khalid",
+      "country": "USA"
+    },
+    "release_year": 2018,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 2.84,
+    "audio_features": {
+      "bpm": 95,
+      "danceability": 0.35,
+      "energy": 0.3,
+      "valence": 0.08,
+      "acousticness": 0.5
+    }
+  },
+  {
+    "rank": 32,
+    "song_title": "Uptown Funk",
+    "artist": {
+      "name": "Mark Ronson ft. Bruno Mars",
+      "country": "USA"
+    },
+    "release_year": 2014,
+    "primary_genre": "Funk/Pop",
+    "is_explicit": false,
+    "streams_billions": 2.53,
+    "audio_features": {
+      "bpm": 115,
+      "danceability": 0.9,
+      "energy": 0.96,
+      "valence": 0.82,
+      "acousticness": 0.02
+    }
+  },
+  {
+    "rank": 33,
+    "song_title": "Sweater Weather",
+    "artist": {
+      "name": "The Neighbourhood",
+      "country": "USA"
+    },
+    "release_year": 2013,
+    "primary_genre": "Indie Rock",
+    "is_explicit": false,
+    "streams_billions": 2.47,
+    "audio_features": {
+      "bpm": 124,
+      "danceability": 0.59,
+      "energy": 0.64,
+      "valence": 0.5,
+      "acousticness": 0.26
+    }
+  },
+  {
+    "rank": 34,
+    "song_title": "Cruel Summer",
+    "artist": {
+      "name": "Taylor Swift",
+      "country": "USA"
+    },
+    "release_year": 2019,
+    "primary_genre": "Synth-Pop",
+    "is_explicit": false,
+    "streams_billions": 2.72,
+    "audio_features": {
+      "bpm": 170,
+      "danceability": 0.55,
+      "energy": 0.7,
+      "valence": 0.57,
+      "acousticness": 0.12
+    }
+  },
+  {
+    "rank": 35,
+    "song_title": "Despacito",
+    "artist": {
+      "name": "Luis Fonsi ft. Daddy Yankee",
+      "country": "Puerto Rico"
+    },
+    "release_year": 2017,
+    "primary_genre": "Reggaeton",
+    "is_explicit": false,
+    "streams_billions": 2.15,
+    "audio_features": {
+      "bpm": 178,
+      "danceability": 0.69,
+      "energy": 0.81,
+      "valence": 0.81,
+      "acousticness": 0.22
+    }
+  },
+  {
+    "rank": 36,
+    "song_title": "Havana",
+    "artist": {
+      "name": "Camila Cabello ft. Young Thug",
+      "country": "Cuba/USA"
+    },
+    "release_year": 2017,
+    "primary_genre": "Latin Pop",
+    "is_explicit": false,
+    "streams_billions": 2.13,
+    "audio_features": {
+      "bpm": 105,
+      "danceability": 0.76,
+      "energy": 0.58,
+      "valence": 0.61,
+      "acousticness": 0.14
+    }
+  },
+  {
+    "rank": 37,
+    "song_title": "Easy On Me",
+    "artist": {
+      "name": "Adele",
+      "country": "UK"
+    },
+    "release_year": 2021,
+    "primary_genre": "Pop/Soul",
+    "is_explicit": false,
+    "streams_billions": 2.02,
+    "audio_features": {
+      "bpm": 62,
+      "danceability": 0.34,
+      "energy": 0.26,
+      "valence": 0.17,
+      "acousticness": 0.76
+    }
+  },
+  {
+    "rank": 38,
+    "song_title": "Lose Yourself",
+    "artist": {
+      "name": "Eminem",
+      "country": "USA"
+    },
+    "release_year": 2002,
+    "primary_genre": "Hip-Hop",
+    "is_explicit": true,
+    "streams_billions": 1.95,
+    "audio_features": {
+      "bpm": 171,
+      "danceability": 0.66,
+      "energy": 0.62,
+      "valence": 0.26,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 39,
+    "song_title": "Numb",
+    "artist": {
+      "name": "Linkin Park",
+      "country": "USA"
+    },
+    "release_year": 2003,
+    "primary_genre": "Alt Rock",
+    "is_explicit": false,
+    "streams_billions": 1.82,
+    "audio_features": {
+      "bpm": 118,
+      "danceability": 0.46,
+      "energy": 0.9,
+      "valence": 0.15,
+      "acousticness": 0.02
+    }
+  },
+  {
+    "rank": 40,
+    "song_title": "Smells Like Teen Spirit",
+    "artist": {
+      "name": "Nirvana",
+      "country": "USA"
+    },
+    "release_year": 1991,
+    "primary_genre": "Grunge",
+    "is_explicit": false,
+    "streams_billions": 1.8,
+    "audio_features": {
+      "bpm": 117,
+      "danceability": 0.5,
+      "energy": 0.9,
+      "valence": 0.44,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 41,
+    "song_title": "Espresso",
+    "artist": {
+      "name": "Sabrina Carpenter",
+      "country": "USA"
+    },
+    "release_year": 2024,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 1.76,
+    "audio_features": {
+      "bpm": 104,
+      "danceability": 0.8,
+      "energy": 0.73,
+      "valence": 0.96,
+      "acousticness": 0.06
+    }
+  },
+  {
+    "rank": 42,
+    "song_title": "Radioactive",
+    "artist": {
+      "name": "Imagine Dragons",
+      "country": "USA"
+    },
+    "release_year": 2012,
+    "primary_genre": "Alt Rock",
+    "is_explicit": false,
+    "streams_billions": 1.74,
+    "audio_features": {
+      "bpm": 136,
+      "danceability": 0.38,
+      "energy": 0.76,
+      "valence": 0.23,
+      "acousticness": 0.1
+    }
+  },
+  {
+    "rank": 43,
+    "song_title": "Running Up That Hill",
+    "artist": {
+      "name": "Kate Bush",
+      "country": "UK"
+    },
+    "release_year": 1985,
+    "primary_genre": "Art Pop",
+    "is_explicit": false,
+    "streams_billions": 1.52,
+    "audio_features": {
+      "bpm": 112,
+      "danceability": 0.41,
+      "energy": 0.68,
+      "valence": 0.25,
+      "acousticness": 0.08
+    }
+  },
+  {
+    "rank": 44,
+    "song_title": "Not Like Us",
+    "artist": {
+      "name": "Kendrick Lamar",
+      "country": "USA"
+    },
+    "release_year": 2024,
+    "primary_genre": "Hip-Hop",
+    "is_explicit": true,
+    "streams_billions": 1.5,
+    "audio_features": {
+      "bpm": 101,
+      "danceability": 0.82,
+      "energy": 0.72,
+      "valence": 0.62,
+      "acousticness": 0.04
+    }
+  },
+  {
+    "rank": 45,
+    "song_title": "good 4 u",
+    "artist": {
+      "name": "Olivia Rodrigo",
+      "country": "USA"
+    },
+    "release_year": 2021,
+    "primary_genre": "Pop Punk",
+    "is_explicit": false,
+    "streams_billions": 1.48,
+    "audio_features": {
+      "bpm": 166,
+      "danceability": 0.56,
+      "energy": 0.9,
+      "valence": 0.65,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 46,
+    "song_title": "All I Want for Christmas Is You",
+    "artist": {
+      "name": "Mariah Carey",
+      "country": "USA"
+    },
+    "release_year": 1994,
+    "primary_genre": "Holiday Pop",
+    "is_explicit": false,
+    "streams_billions": 2.76,
+    "audio_features": {
+      "bpm": 150,
+      "danceability": 0.42,
+      "energy": 0.66,
+      "valence": 0.78,
+      "acousticness": 0.32
+    }
+  },
+  {
+    "rank": 47,
+    "song_title": "Starboy",
+    "artist": {
+      "name": "The Weeknd ft. Daft Punk",
+      "country": "Canada"
+    },
+    "release_year": 2016,
+    "primary_genre": "Synth-Pop",
+    "is_explicit": true,
+    "streams_billions": 2.62,
+    "audio_features": {
+      "bpm": 186,
+      "danceability": 0.68,
+      "energy": 0.79,
+      "valence": 0.5,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 48,
+    "song_title": "goosebumps",
+    "artist": {
+      "name": "Travis Scott",
+      "country": "USA"
+    },
+    "release_year": 2016,
+    "primary_genre": "Hip-Hop",
+    "is_explicit": true,
+    "streams_billions": 2.59,
+    "audio_features": {
+      "bpm": 130,
+      "danceability": 0.62,
+      "energy": 0.68,
+      "valence": 0.39,
+      "acousticness": 0.06
+    }
+  },
+  {
+    "rank": 49,
+    "song_title": "7 rings",
+    "artist": {
+      "name": "Ariana Grande",
+      "country": "USA"
+    },
+    "release_year": 2019,
+    "primary_genre": "Trap Pop",
+    "is_explicit": true,
+    "streams_billions": 2.56,
+    "audio_features": {
+      "bpm": 140,
+      "danceability": 0.64,
+      "energy": 0.61,
+      "valence": 0.49,
+      "acousticness": 0.02
+    }
+  },
+  {
+    "rank": 50,
+    "song_title": "Die With A Smile",
+    "artist": {
+      "name": "Lady Gaga & Bruno Mars",
+      "country": "USA"
+    },
+    "release_year": 2024,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 1.84,
+    "audio_features": {
+      "bpm": 120,
+      "danceability": 0.72,
+      "energy": 0.68,
+      "valence": 0.55,
+      "acousticness": 0.18
+    }
+  },
+  {
+    "rank": 51,
+    "song_title": "Peaches",
+    "artist": {
+      "name": "Justin Bieber",
+      "country": "Canada"
+    },
+    "release_year": 2021,
+    "primary_genre": "R&B/Pop",
+    "is_explicit": false,
+    "streams_billions": 1.6,
+    "audio_features": {
+      "bpm": 90,
+      "danceability": 0.68,
+      "energy": 0.52,
+      "valence": 0.69,
+      "acousticness": 0.16
+    }
+  },
+  {
+    "rank": 52,
+    "song_title": "Falling",
+    "artist": {
+      "name": "Harry Styles",
+      "country": "UK"
+    },
+    "release_year": 2019,
+    "primary_genre": "Pop Rock",
+    "is_explicit": false,
+    "streams_billions": 2.4,
+    "audio_features": {
+      "bpm": 88,
+      "danceability": 0.43,
+      "energy": 0.43,
+      "valence": 0.07,
+      "acousticness": 0.38
+    }
+  },
+  {
+    "rank": 53,
+    "song_title": "Thunder",
+    "artist": {
+      "name": "Imagine Dragons",
+      "country": "USA"
+    },
+    "release_year": 2017,
+    "primary_genre": "Alt Rock",
+    "is_explicit": false,
+    "streams_billions": 3.49,
+    "audio_features": {
+      "bpm": 168,
+      "danceability": 0.6,
+      "energy": 0.52,
+      "valence": 0.55,
+      "acousticness": 0.01
+    }
+  },
+  {
+    "rank": 54,
+    "song_title": "Bad Habits",
+    "artist": {
+      "name": "Ed Sheeran",
+      "country": "UK"
+    },
+    "release_year": 2021,
+    "primary_genre": "Synth-Pop",
+    "is_explicit": false,
+    "streams_billions": 1.62,
+    "audio_features": {
+      "bpm": 126,
+      "danceability": 0.68,
+      "energy": 0.83,
+      "valence": 0.72,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 55,
+    "song_title": "Butter",
+    "artist": {
+      "name": "BTS",
+      "country": "South Korea"
+    },
+    "release_year": 2021,
+    "primary_genre": "Funk/Pop",
+    "is_explicit": false,
+    "streams_billions": 1.6,
+    "audio_features": {
+      "bpm": 110,
+      "danceability": 0.79,
+      "energy": 0.73,
+      "valence": 0.74,
+      "acousticness": 0.01
+    }
+  },
+  {
+    "rank": 56,
+    "song_title": "Night Changes",
+    "artist": {
+      "name": "One Direction",
+      "country": "UK"
+    },
+    "release_year": 2014,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 2.34,
+    "audio_features": {
+      "bpm": 82,
+      "danceability": 0.56,
+      "energy": 0.54,
+      "valence": 0.72,
+      "acousticness": 0.3
+    }
+  },
+  {
+    "rank": 57,
+    "song_title": "High Hopes",
+    "artist": {
+      "name": "Panic! At The Disco",
+      "country": "USA"
+    },
+    "release_year": 2018,
+    "primary_genre": "Pop Rock",
+    "is_explicit": false,
+    "streams_billions": 2.32,
+    "audio_features": {
+      "bpm": 191,
+      "danceability": 0.66,
+      "energy": 0.83,
+      "valence": 0.84,
+      "acousticness": 0.04
+    }
+  },
+  {
+    "rank": 58,
+    "song_title": "Riptide",
+    "artist": {
+      "name": "Vance Joy",
+      "country": "Australia"
+    },
+    "release_year": 2013,
+    "primary_genre": "Indie Folk",
+    "is_explicit": false,
+    "streams_billions": 2.5,
+    "audio_features": {
+      "bpm": 131,
+      "danceability": 0.66,
+      "energy": 0.55,
+      "valence": 0.82,
+      "acousticness": 0.5
+    }
+  },
+  {
+    "rank": 59,
+    "song_title": "Way Down We Go",
+    "artist": {
+      "name": "KALEO",
+      "country": "Iceland"
+    },
+    "release_year": 2016,
+    "primary_genre": "Blues Rock",
+    "is_explicit": false,
+    "streams_billions": 2.29,
+    "audio_features": {
+      "bpm": 78,
+      "danceability": 0.46,
+      "energy": 0.48,
+      "valence": 0.28,
+      "acousticness": 0.26
+    }
+  },
+  {
+    "rank": 60,
+    "song_title": "Heather",
+    "artist": {
+      "name": "Conan Gray",
+      "country": "USA"
+    },
+    "release_year": 2020,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 2.26,
+    "audio_features": {
+      "bpm": 86,
+      "danceability": 0.44,
+      "energy": 0.3,
+      "valence": 0.3,
+      "acousticness": 0.54
+    }
+  },
+  {
+    "rank": 61,
+    "song_title": "Mood",
+    "artist": {
+      "name": "24kGoldn ft. iann dior",
+      "country": "USA"
+    },
+    "release_year": 2020,
+    "primary_genre": "Pop Punk",
+    "is_explicit": true,
+    "streams_billions": 2.2,
+    "audio_features": {
+      "bpm": 150,
+      "danceability": 0.7,
+      "energy": 0.75,
+      "valence": 0.6,
+      "acousticness": 0.02
+    }
+  },
+  {
+    "rank": 62,
+    "song_title": "Photograph",
+    "artist": {
+      "name": "Ed Sheeran",
+      "country": "UK"
+    },
+    "release_year": 2014,
+    "primary_genre": "Folk Pop",
+    "is_explicit": false,
+    "streams_billions": 3.45,
+    "audio_features": {
+      "bpm": 96,
+      "danceability": 0.6,
+      "energy": 0.56,
+      "valence": 0.52,
+      "acousticness": 0.31
+    }
+  },
+  {
+    "rank": 63,
+    "song_title": "Love Yourself",
+    "artist": {
+      "name": "Justin Bieber",
+      "country": "Canada"
+    },
+    "release_year": 2015,
+    "primary_genre": "Acoustic Pop",
+    "is_explicit": false,
+    "streams_billions": 2.93,
+    "audio_features": {
+      "bpm": 102,
+      "danceability": 0.62,
+      "energy": 0.38,
+      "valence": 0.55,
+      "acousticness": 0.46
+    }
+  },
+  {
+    "rank": 64,
+    "song_title": "Without Me",
+    "artist": {
+      "name": "Halsey",
+      "country": "USA"
+    },
+    "release_year": 2018,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 2.82,
+    "audio_features": {
+      "bpm": 130,
+      "danceability": 0.58,
+      "energy": 0.69,
+      "valence": 0.3,
+      "acousticness": 0.05
+    }
+  },
+  {
+    "rank": 65,
+    "song_title": "Something Just Like This",
+    "artist": {
+      "name": "The Chainsmokers & Coldplay",
+      "country": "USA/UK"
+    },
+    "release_year": 2017,
+    "primary_genre": "EDM/Pop",
+    "is_explicit": false,
+    "streams_billions": 2.9,
+    "audio_features": {
+      "bpm": 103,
+      "danceability": 0.62,
+      "energy": 0.73,
+      "valence": 0.53,
+      "acousticness": 0.06
+    }
+  },
+  {
+    "rank": 66,
+    "song_title": "Positions",
+    "artist": {
+      "name": "Ariana Grande",
+      "country": "USA"
+    },
+    "release_year": 2020,
+    "primary_genre": "R&B/Pop",
+    "is_explicit": false,
+    "streams_billions": 2.65,
+    "audio_features": {
+      "bpm": 144,
+      "danceability": 0.74,
+      "energy": 0.66,
+      "valence": 0.69,
+      "acousticness": 0.04
+    }
+  },
+  {
+    "rank": 67,
+    "song_title": "Roses",
+    "artist": {
+      "name": "SAINt JHN",
+      "country": "USA"
+    },
+    "release_year": 2016,
+    "primary_genre": "Hip-Hop",
+    "is_explicit": false,
+    "streams_billions": 3.42,
+    "audio_features": {
+      "bpm": 98,
+      "danceability": 0.72,
+      "energy": 0.62,
+      "valence": 0.44,
+      "acousticness": 0.06
+    }
+  },
+  {
+    "rank": 68,
+    "song_title": "Thinking Out Loud",
+    "artist": {
+      "name": "Ed Sheeran",
+      "country": "UK"
+    },
+    "release_year": 2014,
+    "primary_genre": "Soul/R&B",
+    "is_explicit": false,
+    "streams_billions": 2.1,
+    "audio_features": {
+      "bpm": 79,
+      "danceability": 0.78,
+      "energy": 0.44,
+      "valence": 0.46,
+      "acousticness": 0.3
+    }
+  },
+  {
+    "rank": 69,
+    "song_title": "Wrecking Ball",
+    "artist": {
+      "name": "Miley Cyrus",
+      "country": "USA"
+    },
+    "release_year": 2013,
+    "primary_genre": "Pop Rock",
+    "is_explicit": false,
+    "streams_billions": 2.08,
+    "audio_features": {
+      "bpm": 72,
+      "danceability": 0.36,
+      "energy": 0.53,
+      "valence": 0.24,
+      "acousticness": 0.24
+    }
+  },
+  {
+    "rank": 70,
+    "song_title": "golden hour",
+    "artist": {
+      "name": "JVKE",
+      "country": "USA"
+    },
+    "release_year": 2022,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 2.68,
+    "audio_features": {
+      "bpm": 98,
+      "danceability": 0.59,
+      "energy": 0.55,
+      "valence": 0.86,
+      "acousticness": 0.28
+    }
+  },
+  {
+    "rank": 71,
+    "song_title": "Unstoppable",
+    "artist": {
+      "name": "Sia",
+      "country": "Australia"
+    },
+    "release_year": 2016,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 2.96,
+    "audio_features": {
+      "bpm": 84,
+      "danceability": 0.64,
+      "energy": 0.44,
+      "valence": 0.55,
+      "acousticness": 0.18
+    }
+  },
+  {
+    "rank": 72,
+    "song_title": "abcdefu",
+    "artist": {
+      "name": "GAYLE",
+      "country": "USA"
+    },
+    "release_year": 2021,
+    "primary_genre": "Pop Punk",
+    "is_explicit": true,
+    "streams_billions": 1.99,
+    "audio_features": {
+      "bpm": 144,
+      "danceability": 0.58,
+      "energy": 0.85,
+      "valence": 0.68,
+      "acousticness": 0.02
+    }
+  },
+  {
+    "rank": 73,
+    "song_title": "Sunroof",
+    "artist": {
+      "name": "Nicky Youre & Dazy",
+      "country": "USA"
+    },
+    "release_year": 2021,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 1.64,
+    "audio_features": {
+      "bpm": 138,
+      "danceability": 0.76,
+      "energy": 0.8,
+      "valence": 0.96,
+      "acousticness": 0.06
+    }
+  },
+  {
+    "rank": 74,
+    "song_title": "Beautiful Things",
+    "artist": {
+      "name": "Benson Boone",
+      "country": "USA"
+    },
+    "release_year": 2024,
+    "primary_genre": "Pop Rock",
+    "is_explicit": false,
+    "streams_billions": 1.4,
+    "audio_features": {
+      "bpm": 97,
+      "danceability": 0.46,
+      "energy": 0.68,
+      "valence": 0.46,
+      "acousticness": 0.07
+    }
+  },
+  {
+    "rank": 75,
+    "song_title": "middle of the night",
+    "artist": {
+      "name": "Elley Duhé",
+      "country": "USA"
+    },
+    "release_year": 2022,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 2.7,
+    "audio_features": {
+      "bpm": 97,
+      "danceability": 0.62,
+      "energy": 0.62,
+      "valence": 0.44,
+      "acousticness": 0.14
+    }
+  },
+  {
+    "rank": 76,
+    "song_title": "Savage Love",
+    "artist": {
+      "name": "Jawsh 685 & Jason Derulo",
+      "country": "NZ/USA"
+    },
+    "release_year": 2020,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 1.86,
+    "audio_features": {
+      "bpm": 107,
+      "danceability": 0.76,
+      "energy": 0.69,
+      "valence": 0.65,
+      "acousticness": 0.01
+    }
+  },
+  {
+    "rank": 77,
+    "song_title": "APT.",
+    "artist": {
+      "name": "ROSE & Bruno Mars",
+      "country": "South Korea"
+    },
+    "release_year": 2024,
+    "primary_genre": "K-Pop/Pop",
+    "is_explicit": false,
+    "streams_billions": 1.66,
+    "audio_features": {
+      "bpm": 145,
+      "danceability": 0.86,
+      "energy": 0.79,
+      "valence": 0.88,
+      "acousticness": 0.05
+    }
+  },
+  {
+    "rank": 78,
+    "song_title": "Welcome To The Black Parade",
+    "artist": {
+      "name": "My Chemical Romance",
+      "country": "USA"
+    },
+    "release_year": 2006,
+    "primary_genre": "Alt Rock",
+    "is_explicit": false,
+    "streams_billions": 1.78,
+    "audio_features": {
+      "bpm": 64,
+      "danceability": 0.31,
+      "energy": 0.85,
+      "valence": 0.12,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 79,
+    "song_title": "Iris",
+    "artist": {
+      "name": "Goo Goo Dolls",
+      "country": "USA"
+    },
+    "release_year": 1998,
+    "primary_genre": "Alt Rock",
+    "is_explicit": false,
+    "streams_billions": 1.72,
+    "audio_features": {
+      "bpm": 77,
+      "danceability": 0.33,
+      "energy": 0.28,
+      "valence": 0.14,
+      "acousticness": 0.58
+    }
+  },
+  {
+    "rank": 80,
+    "song_title": "Astronaut In The Ocean",
+    "artist": {
+      "name": "Masked Wolf",
+      "country": "Australia"
+    },
+    "release_year": 2019,
+    "primary_genre": "Hip-Hop",
+    "is_explicit": false,
+    "streams_billions": 1.7,
+    "audio_features": {
+      "bpm": 145,
+      "danceability": 0.72,
+      "energy": 0.79,
+      "valence": 0.38,
+      "acousticness": 0.04
+    }
+  },
+  {
+    "rank": 81,
+    "song_title": "Levii's Jeans",
+    "artist": {
+      "name": "Beyoncé ft. Post Malone",
+      "country": "USA"
+    },
+    "release_year": 2024,
+    "primary_genre": "Country/Pop",
+    "is_explicit": false,
+    "streams_billions": 1.68,
+    "audio_features": {
+      "bpm": 106,
+      "danceability": 0.72,
+      "energy": 0.65,
+      "valence": 0.72,
+      "acousticness": 0.14
+    }
+  },
+  {
+    "rank": 82,
+    "song_title": "Lose Control",
+    "artist": {
+      "name": "Teddy Swims",
+      "country": "USA"
+    },
+    "release_year": 2023,
+    "primary_genre": "R&B/Soul",
+    "is_explicit": false,
+    "streams_billions": 1.65,
+    "audio_features": {
+      "bpm": 90,
+      "danceability": 0.6,
+      "energy": 0.55,
+      "valence": 0.64,
+      "acousticness": 0.21
+    }
+  },
+  {
+    "rank": 83,
+    "song_title": "Too Sweet",
+    "artist": {
+      "name": "Hozier",
+      "country": "Ireland"
+    },
+    "release_year": 2024,
+    "primary_genre": "Indie Folk",
+    "is_explicit": false,
+    "streams_billions": 1.63,
+    "audio_features": {
+      "bpm": 86,
+      "danceability": 0.62,
+      "energy": 0.48,
+      "valence": 0.68,
+      "acousticness": 0.42
+    }
+  },
+  {
+    "rank": 84,
+    "song_title": "Sign of the Times",
+    "artist": {
+      "name": "Harry Styles",
+      "country": "UK"
+    },
+    "release_year": 2017,
+    "primary_genre": "Art Rock",
+    "is_explicit": false,
+    "streams_billions": 2.05,
+    "audio_features": {
+      "bpm": 90,
+      "danceability": 0.3,
+      "energy": 0.53,
+      "valence": 0.1,
+      "acousticness": 0.2
+    }
+  },
+  {
+    "rank": 85,
+    "song_title": "Adore You",
+    "artist": {
+      "name": "Harry Styles",
+      "country": "UK"
+    },
+    "release_year": 2019,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 1.9,
+    "audio_features": {
+      "bpm": 108,
+      "danceability": 0.56,
+      "energy": 0.76,
+      "valence": 0.66,
+      "acousticness": 0.04
+    }
+  },
+  {
+    "rank": 86,
+    "song_title": "Arcade",
+    "artist": {
+      "name": "Duncan Laurence",
+      "country": "Netherlands"
+    },
+    "release_year": 2019,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 1.88,
+    "audio_features": {
+      "bpm": 86,
+      "danceability": 0.34,
+      "energy": 0.3,
+      "valence": 0.1,
+      "acousticness": 0.52
+    }
+  },
+  {
+    "rank": 87,
+    "song_title": "See You Again",
+    "artist": {
+      "name": "Wiz Khalifa ft. Charlie Puth",
+      "country": "USA"
+    },
+    "release_year": 2015,
+    "primary_genre": "Hip-Hop/Pop",
+    "is_explicit": false,
+    "streams_billions": 1.42,
+    "audio_features": {
+      "bpm": 80,
+      "danceability": 0.53,
+      "energy": 0.37,
+      "valence": 0.48,
+      "acousticness": 0.42
+    }
+  },
+  {
+    "rank": 88,
+    "song_title": "Attention",
+    "artist": {
+      "name": "Charlie Puth",
+      "country": "USA"
+    },
+    "release_year": 2017,
+    "primary_genre": "Pop",
+    "is_explicit": true,
+    "streams_billions": 1.44,
+    "audio_features": {
+      "bpm": 107,
+      "danceability": 0.78,
+      "energy": 0.68,
+      "valence": 0.6,
+      "acousticness": 0.06
+    }
+  },
+  {
+    "rank": 89,
+    "song_title": "In The Stars",
+    "artist": {
+      "name": "Benson Boone",
+      "country": "USA"
+    },
+    "release_year": 2023,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 1.68,
+    "audio_features": {
+      "bpm": 80,
+      "danceability": 0.51,
+      "energy": 0.44,
+      "valence": 0.42,
+      "acousticness": 0.28
+    }
+  },
+  {
+    "rank": 90,
+    "song_title": "Kiss Me More",
+    "artist": {
+      "name": "Doja Cat ft. SZA",
+      "country": "USA"
+    },
+    "release_year": 2021,
+    "primary_genre": "Pop/R&B",
+    "is_explicit": false,
+    "streams_billions": 2.23,
+    "audio_features": {
+      "bpm": 115,
+      "danceability": 0.78,
+      "energy": 0.66,
+      "valence": 0.8,
+      "acousticness": 0.02
+    }
+  },
+  {
+    "rank": 91,
+    "song_title": "End Of Beginning",
+    "artist": {
+      "name": "Djo",
+      "country": "USA"
+    },
+    "release_year": 2022,
+    "primary_genre": "Indie Rock",
+    "is_explicit": false,
+    "streams_billions": 1.6,
+    "audio_features": {
+      "bpm": 139,
+      "danceability": 0.52,
+      "energy": 0.64,
+      "valence": 0.44,
+      "acousticness": 0.1
+    }
+  },
+  {
+    "rank": 92,
+    "song_title": "Ribs",
+    "artist": {
+      "name": "Lorde",
+      "country": "New Zealand"
+    },
+    "release_year": 2013,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 1.54,
+    "audio_features": {
+      "bpm": 104,
+      "danceability": 0.38,
+      "energy": 0.44,
+      "valence": 0.22,
+      "acousticness": 0.3
+    }
+  },
+  {
+    "rank": 93,
+    "song_title": "Lemon Tree",
+    "artist": {
+      "name": "Fools Garden",
+      "country": "Germany"
+    },
+    "release_year": 1996,
+    "primary_genre": "Pop Rock",
+    "is_explicit": false,
+    "streams_billions": 1.46,
+    "audio_features": {
+      "bpm": 139,
+      "danceability": 0.74,
+      "energy": 0.76,
+      "valence": 0.86,
+      "acousticness": 0.38
+    }
+  },
+  {
+    "rank": 94,
+    "song_title": "Bliss",
+    "artist": {
+      "name": "Muse",
+      "country": "UK"
+    },
+    "release_year": 2001,
+    "primary_genre": "Alt Rock",
+    "is_explicit": false,
+    "streams_billions": 1.62,
+    "audio_features": {
+      "bpm": 154,
+      "danceability": 0.44,
+      "energy": 0.82,
+      "valence": 0.44,
+      "acousticness": 0.04
+    }
+  },
+  {
+    "rank": 95,
+    "song_title": "Stumblin' In",
+    "artist": {
+      "name": "Cyril & Violet Skies",
+      "country": "Netherlands"
+    },
+    "release_year": 2023,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 1.58,
+    "audio_features": {
+      "bpm": 90,
+      "danceability": 0.66,
+      "energy": 0.54,
+      "valence": 0.76,
+      "acousticness": 0.22
+    }
+  },
+  {
+    "rank": 96,
+    "song_title": "Electricity",
+    "artist": {
+      "name": "Silk City & Dua Lipa",
+      "country": "UK"
+    },
+    "release_year": 2018,
+    "primary_genre": "EDM/Pop",
+    "is_explicit": false,
+    "streams_billions": 1.92,
+    "audio_features": {
+      "bpm": 143,
+      "danceability": 0.76,
+      "energy": 0.88,
+      "valence": 0.72,
+      "acousticness": 0.0
+    }
+  },
+  {
+    "rank": 97,
+    "song_title": "Blinding Lights (Remix)",
+    "artist": {
+      "name": "The Weeknd & Rosalía",
+      "country": "Canada/Spain"
+    },
+    "release_year": 2020,
+    "primary_genre": "Synth-Pop",
+    "is_explicit": false,
+    "streams_billions": 1.44,
+    "audio_features": {
+      "bpm": 171,
+      "danceability": 0.54,
+      "energy": 0.8,
+      "valence": 0.36,
+      "acousticness": 0.01
+    }
+  },
+  {
+    "rank": 98,
+    "song_title": "Falling For You",
+    "artist": {
+      "name": "Peachy feat. mxmtoon",
+      "country": "USA"
+    },
+    "release_year": 2018,
+    "primary_genre": "Indie Pop",
+    "is_explicit": false,
+    "streams_billions": 1.56,
+    "audio_features": {
+      "bpm": 150,
+      "danceability": 0.64,
+      "energy": 0.42,
+      "valence": 0.72,
+      "acousticness": 0.38
+    }
+  },
+  {
+    "rank": 99,
+    "song_title": "Laugh Now Cry Later",
+    "artist": {
+      "name": "Drake ft. Lil Durk",
+      "country": "Canada"
+    },
+    "release_year": 2020,
+    "primary_genre": "Hip-Hop",
+    "is_explicit": true,
+    "streams_billions": 3.05,
+    "audio_features": {
+      "bpm": 142,
+      "danceability": 0.82,
+      "energy": 0.62,
+      "valence": 0.55,
+      "acousticness": 0.02
+    }
+  },
+  {
+    "rank": 100,
+    "song_title": "Shake It Off",
+    "artist": {
+      "name": "Taylor Swift",
+      "country": "USA"
+    },
+    "release_year": 2014,
+    "primary_genre": "Pop",
+    "is_explicit": false,
+    "streams_billions": 1.6,
+    "audio_features": {
+      "bpm": 160,
+      "danceability": 0.65,
+      "energy": 0.8,
+      "valence": 0.94,
+      "acousticness": 0.06
+    }
+  }
+]
