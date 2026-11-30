@@ -77,6 +77,12 @@ Os dados são carregados dos próprios bancos: o Conjunto 2 transformado vem do 
 ├── mostrar_banco_mongodb.py                              # Evidência Parte 1: consulta direto no servidor MongoDB
 ├── print_dados_brutos.py                                 # Evidência Parte 2: amostra dos dados brutos
 ├── print_dados_transformados.py                          # Evidência Parte 2: amostra dos dados transformados
+├── consultas_mongodb.js                                  # Consultas do mongosh usadas no print do MongoDB
+│
+├── print_banco_sqlite.png                                # Print Parte 1: dados no SQLite (sqlite3)
+├── print_banco_mongodb.png                               # Print Parte 1: dados no MongoDB (mongosh)
+├── print_1_dados_brutos.png                              # Print Parte 2: amostra bruta
+├── print_2_dados_transformados.png                       # Print Parte 2: mesma amostra transformada
 │
 ├── resolucao_exercicio_extracao.md                       # Relatório Parte 1 (Markdown)
 ├── resolucao_exercicio_transformacao.md                  # Relatório Parte 2 (Markdown)
@@ -116,3 +122,23 @@ python mostrar_banco_mongodb.py       # Parte 1: dados no MongoDB (exige servido
 python print_dados_brutos.py          # Parte 2: amostra bruta
 python print_dados_transformados.py   # Parte 2: mesma amostra transformada
 ```
+
+---
+
+## 🖼️ 6. Evidências
+
+### Parte 1: dados armazenados em cada banco
+
+**SQLite:** consulta com `sqlite3` no arquivo `spotify_analytics.db`
+
+![Dados no SQLite](print_banco_sqlite.png)
+
+**MongoDB:** consulta com `mongosh` na coleção `spotify_nosql.top100_songs`
+
+![Dados no MongoDB](print_banco_mongodb.png)
+
+### Parte 2: dados brutos vs. transformados (mesmas linhas)
+
+![Amostra dos dados brutos](print_1_dados_brutos.png)
+
+![Amostra dos dados transformados](print_2_dados_transformados.png)

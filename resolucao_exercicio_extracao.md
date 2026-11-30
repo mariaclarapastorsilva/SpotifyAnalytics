@@ -26,9 +26,9 @@ Utilizamos os conjuntos de dados reais fornecidos da plataforma **Kaggle** sobre
 ## 2. Definição de quais informações e conhecimentos gerar
 
 ### A) A partir do Conjunto 1 (Características de Áudio - NoSQL):
-* **Padrão Acústico do Sucesso:** Descobrir se as faixas de maior sucesso compartilham faixas específicas de BPM (ex: 120 a 140 BPM), alta dançabilidade ($> 0.70$) e alta energia ($> 0.60$).
-* **Distribuição Geográfica e de Gênero:** Mapear a representatividade de países de origem dos artistas e quais gêneros (Synth-Pop, Pop, Hip-Hop, K-Pop) possuem maior retenção histórica.
-* **Preservação Temporal:** Avaliar a idade média das músicas no Top 100 de todos os tempos (quantas músicas foram lançadas antes de 2015 vs. após 2020).
+* **Padrão Acústico do Sucesso:** Avaliar se faixas com alta dançabilidade ($> 0.70$) e alta energia ($> 0.65$) têm maior probabilidade de atingir o topo histórico global.
+* **Distribuição Geográfica e de Gênero:** Identificar quais países e gêneros mais se destacam entre os 100 maiores sucessos de todos os tempos.
+* **Preservação Temporal:** Mapear se o público prefere músicas mais recentes ou se há grande presença de clássicos lançados antes de 2015.
 
 ### B) A partir do Conjunto 2 (Volume e Desempenho Diário - Relacional):
 * **Longevidade vs. Pico Efêmero:** Identificar quais músicas continuam mantendo mais de 1 milhão de reproduções diárias (`daily_streams > 1.000.000`) mesmo anos após o lançamento.
@@ -194,3 +194,13 @@ db.top100_songs.countDocuments()
 db.top100_songs.find({}, {_id: 0}).sort({rank: 1}).limit(3)
 ```
 Alternativa em Python: `python mostrar_banco_mongodb.py`. O script consulta o servidor e encerra com erro se ele não estiver ativo, ou seja, nunca lê o JSON.
+
+### Prints obtidos
+
+**SQLite (sqlite3):**
+
+![Dados no SQLite](print_banco_sqlite.png)
+
+**MongoDB (mongosh):**
+
+![Dados no MongoDB](print_banco_mongodb.png)
