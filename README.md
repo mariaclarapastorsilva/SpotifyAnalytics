@@ -73,8 +73,8 @@ Os dados são carregados dos próprios bancos: o Conjunto 2 transformado vem do 
 ├── transformacao_dados.py                                # Parte 2: Pipeline de Transformação (Pandas → SQLite)
 ├── analise_conhecimentos.py                              # Parte 3: Operações lendo do SQLite e do MongoDB
 │
-├── print_banco_relacional.py                             # Evidência Parte 1: consulta SQL direto no SQLite
-├── print_banco_mongodb.py                                # Evidência Parte 1: consulta direto no servidor MongoDB
+├── mostrar_banco_relacional.py                           # Evidência Parte 1: consulta SQL direto no SQLite
+├── mostrar_banco_mongodb.py                              # Evidência Parte 1: consulta direto no servidor MongoDB
 ├── print_dados_brutos.py                                 # Evidência Parte 2: amostra dos dados brutos
 ├── print_dados_transformados.py                          # Evidência Parte 2: amostra dos dados transformados
 │
@@ -111,8 +111,8 @@ Se o MongoDB não estiver ativo, o `extracao_dados.py` avisa que os documentos *
 
 ### Telas de evidência
 ```bash
-python print_banco_relacional.py      # Parte 1: dados no SQLite
-python print_banco_mongodb.py         # Parte 1: dados no MongoDB (exige servidor ativo)
+python mostrar_banco_relacional.py    # Parte 1: dados no SQLite
+python mostrar_banco_mongodb.py       # Parte 1: dados no MongoDB (exige servidor ativo)
 python print_dados_brutos.py          # Parte 2: amostra bruta
 python print_dados_transformados.py   # Parte 2: mesma amostra transformada
 ```
