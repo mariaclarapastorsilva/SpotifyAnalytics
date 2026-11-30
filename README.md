@@ -116,4 +116,3 @@ python mostrar_banco_mongodb.py       # Parte 1: dados no MongoDB (exige servido
 python print_dados_brutos.py          # Parte 2: amostra bruta
 python print_dados_transformados.py   # Parte 2: mesma amostra transformada
 ```
-Para os prints da Parte 1, o ideal é mostrar a ferramenta do próprio banco: **DB Browser for SQLite** ou `sqlite3`, e **MongoDB Compass** ou `mongosh`. Os comandos estão na seção 6 de `resolucao_exercicio_extracao.md`.
