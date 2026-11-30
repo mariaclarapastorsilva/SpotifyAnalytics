@@ -28,7 +28,8 @@ Com base nas necessidades identificadas e nos exemplos fornecidos pelo docente n
 2. **Tratamento de dados nulos (Preenchimento e asseguramento de não-nulos):** Substituição de valores ausentes (`NaN`) na coluna `Daily` por `0` (zero), indicando que a faixa não teve registros ativos de streaming no dia de apuração, garantindo que a base fique livre de campos nulos.
 3. **Conversão de tipos de dados (*Type Casting*):** Coerção estrita dos volumes de streams (`Streams` e `Daily`) para números inteiros de 64 bits (`int64`), eliminando notações decimais impróprias.
 4. **Renomeação e padronização de colunas:** Adoção do padrão *snake_case* (`artista`, `titulo_musica`, `streams_totais`, `streams_diarios`).
-5. **Enriquecimento e Regras de Negócio (Geração de Métricas Agregadas):**
+5. **Asseguramento de unicidade:** Remoção de registros 100% idênticos (mesmo artista, título, streams totais e diários). Nenhum registro idêntico foi encontrado. Os 26 nomes `artista - título` que se repetem foram **mantidos**, pois são versões distintas da mesma faixa (single, versão de álbum, remix) com volumes de streams diferentes. Exemplo: *Billie Eilish – Happier Than Ever* aparece com 1,39 bi e com 509 mi de streams.
+6. **Enriquecimento e Regras de Negócio (Geração de Métricas Agregadas):**
    * **Taxa de Giro Diário (`taxa_giro_diario_pct`):** Métrica percentual calculada pela fórmula:
      $$\text{taxa\_giro\_diario\_pct} = \left(\frac{\text{streams\_diarios}}{\text{streams\_totais}}\right) \times 100$$
      Permite comparar músicas em alta rotação recente contra faixas históricas cujo consumo diário é residual.
@@ -54,13 +55,31 @@ A ferramenta selecionada para a execução da etapa de transformação foi o **P
 
 ## 3. Implementação e Programa/Script de Transformação
 
-O script completo foi estruturado em Python (`transformacao_dados.py`), contendo tratamento de erros, rotinas de limpeza, enriquecimento de dados e integração com o banco relacional:
+O script completo foi estruturado em Python (`transformacao_dados.py`), contendo rotinas de limpeza, verificação de unicidade, enriquecimento de dados e integração com o banco relacional:
 
 ```python
 import os
 import sqlite3
 import pandas as pd
-import numpy as np
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CAMINHO_BRUTO = os.path.join(BASE_DIR, "dataset_2", "spotify_data.csv")
+CAMINHO_CSV_TRANSFORMADO = os.path.join(BASE_DIR, "spotify_data_transformed.csv")
+CAMINHO_DB = os.path.join(BASE_DIR, "spotify_analytics.db")
+
+
+def classificar_faixa(row):
+    total = row["streams_totais"]
+    diario = row["streams_diarios"]
+    if total >= 3_000_000_000 and diario >= 1_000_000:
+        return "Mega Hit Histórico"
+    elif diario >= 1_000_000:
+        return "Alta Rotação Contemporânea"
+    elif diario >= 300_000:
+        return "Catálogo Estável"
+    else:
+        return "Reprodução Residual"
+
 
 def executar_transformacao():
     print("=" * 80)
@@ -68,54 +87,40 @@ def executar_transformacao():
     print("Ferramenta: Python 3 com biblioteca Pandas")
     print("=" * 80)
 
-    caminho_dataset_2 = os.path.join("dataset_2", "spotify_data.csv")
-    if not os.path.exists(caminho_dataset_2):
-        caminho_dataset_2 = os.path.join("tarefa bdd 2", "dataset_2", "spotify_data.csv")
-    if not os.path.exists(caminho_dataset_2):
-        caminho_dataset_2 = "spotify_data.csv"
-
-    print(f"
-[1] Lendo arquivo bruto: '{caminho_dataset_2}'...")
-    df_raw = pd.read_csv(caminho_dataset_2)
+    print(f"\n[1] Lendo arquivo bruto: '{os.path.relpath(CAMINHO_BRUTO, BASE_DIR)}'...")
+    df_raw = pd.read_csv(CAMINHO_BRUTO)
     print(f"    -> Registros carregados: {len(df_raw)}")
     print(f"    -> Colunas brutas: {list(df_raw.columns)}")
     print(f"    -> Valores nulos detectados em 'Daily': {df_raw['Daily'].isnull().sum()}")
 
     df = df_raw.copy()
 
-    print("
-[2] Desmembrando coluna composta 'Songs & Artist'...")
+    print("\n[2] Desmembrando coluna composta 'Songs & Artist'...")
     split_cols = df["Songs & Artist"].str.split(" - ", n=1, expand=True)
     df["artista"] = split_cols[0].fillna("Desconhecido").str.strip()
     df["titulo_musica"] = split_cols[1].fillna("Faixa Sem Título").str.strip()
     df["titulo_musica"] = df["titulo_musica"].replace("", "Faixa Sem Título")
 
-    print("
-[3] Tratando valores ausentes e nulos em 'Daily'...")
+    print("\n[3] Tratando valores ausentes e nulos em 'Daily'...")
     df["Daily"] = df["Daily"].fillna(0)
 
-    print("
-[4] Convertendo tipos de dados numéricos...")
+    print("\n[4] Convertendo tipos de dados numéricos...")
     df["streams_totais"] = df["Streams"].astype("int64")
     df["streams_diarios"] = df["Daily"].astype("int64")
 
-    print("
-[5] Aplicando regras de negócio e métricas derivadas...")
+    print("\n[5] Assegurando unicidade dos registros...")
+    chave = ["artista", "titulo_musica", "streams_totais", "streams_diarios"]
+    duplicatas_exatas = df.duplicated(subset=chave).sum()
+    df = df.drop_duplicates(subset=chave).reset_index(drop=True)
+    nomes_repetidos = df.duplicated(subset=["artista", "titulo_musica"]).sum()
+    print(f"    -> Registros 100% idênticos removidos: {duplicatas_exatas}")
+    print(f"    -> Nomes 'artista - título' repetidos mantidos: {nomes_repetidos}")
+    print("       (são versões distintas da mesma faixa — single, álbum, remix —")
+    print("        com volumes de streams diferentes, portanto registros válidos)")
+
+    print("\n[6] Aplicando regras de negócio e métricas derivadas...")
     df["taxa_giro_diario_pct"] = ((df["streams_diarios"] / df["streams_totais"]) * 100).round(4)
     df["volume_bilhoes"] = (df["streams_totais"] / 1e9).round(3)
-
-    def classificar_faixa(row):
-        total = row["streams_totais"]
-        diario = row["streams_diarios"]
-        if total >= 3_000_000_000 and diario >= 1_000_000:
-            return "Mega Hit Histórico"
-        elif diario >= 1_000_000:
-            return "Alta Rotação Contemporânea"
-        elif diario >= 300_000:
-            return "Catálogo Estável"
-        else:
-            return "Reprodução Residual"
-
     df["classificacao_catalogo"] = df.apply(classificar_faixa, axis=1)
 
     colunas_finais = [
@@ -125,42 +130,32 @@ def executar_transformacao():
         "streams_diarios",
         "taxa_giro_diario_pct",
         "volume_bilhoes",
-        "classificacao_catalogo"
+        "classificacao_catalogo",
     ]
     df_transformed = df[colunas_finais].copy()
 
-    caminho_csv_export = "spotify_data_transformed.csv"
-    if os.path.exists("tarefa bdd 2"):
-        caminho_csv_export = os.path.join("tarefa bdd 2", "spotify_data_transformed.csv")
-    df_transformed.to_csv(caminho_csv_export, index=False, encoding="utf-8")
-    print(f"
-[6] Arquivo transformado exportado com sucesso em '{caminho_csv_export}'!")
+    df_transformed.to_csv(CAMINHO_CSV_TRANSFORMADO, index=False, encoding="utf-8")
+    print(f"\n[7] Arquivo transformado exportado em '{os.path.basename(CAMINHO_CSV_TRANSFORMADO)}'")
 
-    db_path = "spotify_analytics.db"
-    if os.path.exists("tarefa bdd 2/spotify_analytics.db"):
-        db_path = "tarefa bdd 2/spotify_analytics.db"
-
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(CAMINHO_DB)
     df_transformed.to_sql("spotify_transformed_streams", conn, if_exists="replace", index=False)
     conn.commit()
     conn.close()
-    print(f"[7] Tabela 'spotify_transformed_streams' gravada com sucesso no SQLite ('{db_path}')!")
+    print(f"[8] Tabela 'spotify_transformed_streams' gravada no SQLite ('{os.path.basename(CAMINHO_DB)}')")
 
-    print("
-" + "=" * 80)
+    print("\n" + "=" * 80)
     print("RESUMO QUANTITATIVO DA TRANSFORMAÇÃO:")
     print("=" * 80)
     print(f"Total de registros processados: {len(df_transformed)}")
     print(f"Total de valores nulos após transformação: {df_transformed.isnull().sum().sum()}")
-    print("
-Distribuição por Classificação de Catálogo:")
+    print("\nDistribuição por Classificação de Catálogo:")
     print(df_transformed["classificacao_catalogo"].value_counts().to_string())
-    print("
-Top 5 Artistas com Maior Volume Total Agregado (Pós-Transformação):")
+    print("\nTop 5 Artistas com Maior Volume Total Agregado (Pós-Transformação):")
     top_artistas = df_transformed.groupby("artista")["streams_totais"].sum().sort_values(ascending=False).head(5)
     for artista, total in top_artistas.items():
         print(f"  * {artista}: {total:,} streams")
     print("=" * 80)
+
 
 if __name__ == "__main__":
     executar_transformacao()

@@ -9,10 +9,21 @@
 
 ---
 
+## 0. Repositório dos Dados e Carga para as Operações
+
+| Conjunto | Repositório escolhido | Origem dos dados | Justificativa |
+| :--- | :--- | :--- | :--- |
+| **Conjunto 2** (dados transformados, 2.500 faixas) | **SQLite**, tabela `spotify_transformed_streams` no arquivo `spotify_analytics.db` | Gravada pelo `transformacao_dados.py` (Parte 2) | Banco relacional que já guarda os dados da Parte 1. Não precisa de servidor e é adequado às operações de agregação pedidas (`SUM`, `AVG`, `COUNT`, `GROUP BY artista`). |
+| **Conjunto 1** (Top 100, 100 documentos) | **MongoDB**, banco `spotify_nosql`, coleção `top100_songs` | Carregada pelo `extracao_dados.py` (Parte 1) | Mantém os documentos com subdocumentos (`artist`, `audio_features`) usados nos filtros acústicos. Se o servidor não estiver ativo, o script usa a cópia `spotify_top100_documents.json` (mesmos documentos) e avisa no terminal. |
+
+O script `analise_conhecimentos.py` carrega o Conjunto 2 com `pandas.read_sql("SELECT * FROM spotify_transformed_streams", conn)` e o Conjunto 1 com `find()` na coleção do MongoDB. Os documentos são achatados com `pandas.json_normalize` e depois as operações são executadas.
+
+---
+
 ## 1. Conhecimentos Gerados a partir do Conjunto 1 (Características de Áudio)
 
 ### 1.1. Avaliação de Dançabilidade (> 0.70) e Energia (> 0.65) no Topo Histórico
-* **Resultado Obtido:** Apenas **18 das 100 músicas** (18%) mais ouvidas da história do Spotify possuem simultaneamente alta dançabilidade e alta energia. No Top 20 absoluto, apenas 1 música atende a esse critério (*"Sunflower"* de Post Malone & Swae Lee).
+* **Resultado Obtido:** Apenas **18 das 100 músicas** (18%) mais ouvidas da história do Spotify possuem simultaneamente alta dançabilidade e alta energia. No Top 20 absoluto, apenas 1 música atende a esse critério (*"Señorita"* de Shawn Mendes & Camila Cabello, posição #11, dançabilidade 0,75 e energia 0,74).
 * **Posição Média:** As músicas com alta dançabilidade e energia têm posição média de **#58.0** no ranking (pior que a média geral de #50.5).
 * **Conclusão:** Músicas muito dançantes e aceleradas não garantem o topo histórico global. Os maiores sucessos de longo prazo (como *"Blinding Lights"*, *"Shape of You"* e *"Someone You Loved"*) são músicas com andamento equilibrado e forte presença melódica/vocal.
 
@@ -73,7 +84,8 @@ A taxa percentual de giro diário $(\text{diario} / \text{total}) \times 100$ ev
   * *Chappell Roan – "Good Luck, Babe!":* giro de **0,73% ao dia** (5,12 milhões diários sobre 706 milhões acumulados).
   * *Billie Eilish – "BIRDS OF A FEATHER":* giro de **0,67% ao dia** (7,19 milhões diários sobre 1,07 bilhão acumulado).
 * **Faixas com Grande Volume mas Consumo Diário Estagnado:**
-  * Faixas com mais de 1 bilhão de reproduções acumuladas que hoje possuem giro diário quase nulo ($< 0,01\%$), como músicas sazonais de Natal fora de época (*Michael Bublé*, *Brenda Lee*) e faixas cujo consumo diário estagnou (*"Shivers"* de Ed Sheeran).
+  * Faixas com mais de 1 bilhão de reproduções acumuladas que hoje possuem giro diário quase nulo ($< 0,01\%$), como músicas sazonais de Natal fora de época (*"Rockin' Around the Christmas Tree"*, com 0,0031%/dia, e *"It's Beginning to Look a Lot like Christmas"*, de Michael Bublé, com 0,0093%/dia).
+  * *Observação:* *"Shivers"* (Ed Sheeran) aparece com giro de 0% porque seu valor diário estava ausente (`NaN`) no dado bruto e foi preenchido com 0 na Parte 2. Isso reflete a imputação de nulos e não uma estagnação real de consumo.
 
 ---
 
@@ -92,8 +104,10 @@ A taxa percentual de giro diário $(\text{diario} / \text{total}) \times 100$ ev
 
 ## 4. Script de Execução
 
-Arquivo executável: `analise_conhecimentos.py`
-Para reproduzir todos os resultados no terminal:
+Arquivo executável: `analise_conhecimentos.py`.
+Como a análise lê dos bancos, as Partes 1 e 2 precisam ser executadas antes:
 ```bash
-python analise_conhecimentos.py
+python extracao_dados.py         # Parte 1: carrega SQLite e MongoDB
+python transformacao_dados.py    # Parte 2: grava spotify_transformed_streams
+python analise_conhecimentos.py  # Parte 3: operações e conhecimentos
 ```

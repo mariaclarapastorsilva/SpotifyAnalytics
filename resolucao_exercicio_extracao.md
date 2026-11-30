@@ -167,3 +167,30 @@ db.top100_songs.find(
     { song_title: 1, "artist.name": 1, "audio_features": 1, _id: 0 }
 ).sort({ streams_billions: -1 });
 ```
+
+---
+
+## 6. Evidência dos Dados Armazenados em Cada Banco
+
+Os prints devem mostrar os dados **dentro de cada banco**, consultados pela ferramenta do próprio banco. Uma saída de script que lê um CSV ou JSON não serve como evidência.
+
+### Banco Relacional (SQLite)
+No **DB Browser for SQLite**, abrir `spotify_analytics.db` e ir na aba *Navegar Dados*, tabela `spotify_daily_streams`. Pelo terminal:
+```bash
+sqlite3 spotify_analytics.db
+.headers on
+.mode column
+SELECT COUNT(*) FROM spotify_daily_streams;
+SELECT * FROM spotify_daily_streams LIMIT 10;
+```
+Alternativa em Python: `python print_banco_relacional.py`, que faz as mesmas consultas SQL direto no arquivo do banco.
+
+### Banco de Documentos (MongoDB)
+Com o serviço `mongod` ativo e o `extracao_dados.py` executado (a mensagem esperada é *"100 documentos inseridos no MongoDB"*), abrir o **MongoDB Compass** em `mongodb://localhost:27017` e ir em `spotify_nosql` > `top100_songs`. Pelo terminal:
+```javascript
+mongosh
+use spotify_nosql
+db.top100_songs.countDocuments()
+db.top100_songs.find({}, {_id: 0}).sort({rank: 1}).limit(3)
+```
+Alternativa em Python: `python print_banco_mongodb.py`. O script consulta o servidor e encerra com erro se ele não estiver ativo, ou seja, nunca lê o JSON.

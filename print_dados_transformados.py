@@ -1,15 +1,16 @@
 import pandas as pd
 import os
 
-csv_path = "spotify_data_transformed.csv"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(BASE_DIR, "spotify_data_transformed.csv")
 if not os.path.exists(csv_path):
-    csv_path = os.path.join("tarefa bdd 2", "spotify_data_transformed.csv")
+    raise SystemExit("ERRO: rode transformacao_dados.py antes para gerar spotify_data_transformed.csv")
 
 df_trans = pd.read_csv(csv_path)
 
 print("=" * 115)
 print("ENGENHARIA DE DADOS - ETAPA DE TRANSFORMAÇÃO: AMOSTRA DE DADOS TRANSFORMADOS (TRANSFORMED DATA)")
-print(f"Ferramenta: Python 3 + Pandas | Origem: {csv_path} | Registros: {len(df_trans)}")
+print(f"Ferramenta: Python 3 + Pandas | Origem: spotify_data_transformed.csv | Registros: {len(df_trans)}")
 print("=" * 115)
 print("\n[TRANSFORMAÇÕES IMPLEMENTADAS COM SUCESSO]")
 print("1. Coluna 'Songs & Artist' desmembrada com sucesso em 'artista' e 'titulo_musica' normalizados.")

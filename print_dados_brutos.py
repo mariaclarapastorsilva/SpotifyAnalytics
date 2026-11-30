@@ -1,17 +1,14 @@
 import pandas as pd
 import os
 
-csv_path = os.path.join("dataset_2", "spotify_data.csv")
-if not os.path.exists(csv_path):
-    csv_path = os.path.join("tarefa bdd 2", "dataset_2", "spotify_data.csv")
-if not os.path.exists(csv_path):
-    csv_path = "spotify_data.csv"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(BASE_DIR, "dataset_2", "spotify_data.csv")
 
 df_raw = pd.read_csv(csv_path)
 
 print("=" * 92)
 print("ENGENHARIA DE DADOS - ETAPA DE TRANSFORMAÇÃO: AMOSTRA DE DADOS BRUTOS (RAW DATA)")
-print(f"Origem do Arquivo: {csv_path} | Registros: {len(df_raw)}")
+print(f"Origem do Arquivo: dataset_2/spotify_data.csv | Registros: {len(df_raw)}")
 print("=" * 92)
 print("\n[DIAGNÓSTICO E OBSERVAÇÃO DOS DADOS BRUTOS]")
 print("1. Coluna mista 'Songs & Artist': Artista e música concatenados com hífen ' - ' (desnormalizado).")
