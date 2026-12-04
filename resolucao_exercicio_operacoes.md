@@ -24,8 +24,8 @@ O script `analise_conhecimentos.py` carrega o Conjunto 2 com `pandas.read_sql("S
 
 ### 1.1. Avaliação de Dançabilidade (> 0.70) e Energia (> 0.65) no Topo Histórico
 * **Resultado Obtido:** Apenas **18 das 100 músicas** (18%) mais ouvidas da história do Spotify possuem simultaneamente alta dançabilidade e alta energia. No Top 20 absoluto, apenas 1 música atende a esse critério (*"Señorita"* de Shawn Mendes & Camila Cabello, posição #11, dançabilidade 0,75 e energia 0,74).
-* **Posição Média:** As músicas com alta dançabilidade e energia têm posição média de **#58.0** no ranking (pior que a média geral de #50.5).
-* **Conclusão:** Músicas muito dançantes e aceleradas não garantem o topo histórico global. Os maiores sucessos de longo prazo (como *"Blinding Lights"*, *"Shape of You"* e *"Someone You Loved"*) são músicas com andamento equilibrado e forte presença melódica/vocal.
+* **Posição Média:** As músicas com alta dançabilidade e energia têm posição média de **#58.0** no ranking, contra #48.9 das demais e #50.5 no geral (mediana: #60.5).
+* **Conclusão:** Nesta lista, o perfil muito dançante e enérgico não aparece mais no topo do que no conjunto todo. A diferença não foi testada estatisticamente.
 
 ---
 
@@ -36,7 +36,7 @@ O script `analise_conhecimentos.py` carrega o Conjunto 2 com `pandas.read_sql("S
   3. **Canadá:** 8 músicas (8%)
   4. **Austrália:** 5 músicas (5%)
   5. **Coreia do Sul:** 3 músicas (3%)
-  * *Observação:* Países de língua inglesa concentram **83%** de todas as faixas do Top 100 histórico.
+  * *Observação:* Somente países de língua inglesa somam **88%** das faixas do Top 100 histórico.
 * **Gêneros em Destaque:**
   1. **Pop:** 17 músicas
   2. **Indie Pop:** 12 músicas
@@ -49,8 +49,8 @@ O script `analise_conhecimentos.py` carrega o Conjunto 2 com `pandas.read_sql("S
 ### 1.3. Linha do Tempo (Músicas Recentes vs. Clássicos Anteriores a 2015)
 * **Resultado:** **80%** das faixas do Top 100 foram lançadas a partir de 2015, e apenas **20%** foram lançadas antes desse ano.
 * **Média Temporal:** O ano médio de lançamento de uma faixa no Top 100 é **2016.8**.
-* **Música Mais Antiga:** *"Running Up That Hill"* de Kate Bush (lançada em **1985**), impulsionada pela cultura pop recente (série *Stranger Things*).
-* **Conclusão:** O consumo de streaming é amplamente dominado por faixas contemporâneas impulsionadas por algoritmos e playlists digitais.
+* **Música Mais Antiga:** *"Running Up That Hill"* de Kate Bush (lançada em **1985**).
+* **Conclusão:** A lista é majoritariamente formada por músicas recentes, mas um quinto é anterior a 2015.
 
 ---
 
@@ -73,18 +73,18 @@ Ao somar o repertório de cada artista após a desagregação da coluna `Songs &
 3. **Bad Bunny:** **34,00 bilhões** de streams (36 músicas no ranking)
 4. **Drake:** **33,07 bilhões** de streams (33 músicas no ranking)
 5. **Ed Sheeran:** **32,53 bilhões** de streams (23 músicas no ranking)
-* **Conclusão:** Taylor Swift e The Weeknd possuem os catálogos musicais mais valiosos e consumidos da história da plataforma.
+* **Conclusão:** Taylor Swift e The Weeknd têm os maiores totais acumulados nesta base. O total não mede receita nem valor de catálogo.
 
 ---
 
 ### 2.3. Índice de Rotação de Catálogo (Giro Diário vs. Estagnação)
 A taxa percentual de giro diário $(\text{diario} / \text{total}) \times 100$ evidenciou dois comportamentos contrastantes:
-* **Faixas em Alta Aceleração (Giro Diário Acelerado):**
+* **Faixas com Maior Giro Diário:**
   * *Jimin – "Who":* giro de **1,25% ao dia** (7,55 milhões diários sobre 603 milhões acumulados).
   * *Chappell Roan – "Good Luck, Babe!":* giro de **0,73% ao dia** (5,12 milhões diários sobre 706 milhões acumulados).
-  * *Billie Eilish – "BIRDS OF A FEATHER":* giro de **0,67% ao dia** (7,19 milhões diários sobre 1,07 bilhão acumulado).
+  * *Billie Eilish – "BIRDS OF A FEATHER":* giro de **0,67% ao dia** (7,19 milhões diários sobre 1,08 bilhão acumulado).
 * **Faixas com Grande Volume mas Consumo Diário Estagnado:**
-  * Faixas com mais de 1 bilhão de reproduções acumuladas que hoje possuem giro diário quase nulo ($< 0,01\%$), como músicas sazonais de Natal fora de época (*"Rockin' Around the Christmas Tree"*, com 0,0031%/dia, e *"It's Beginning to Look a Lot like Christmas"*, de Michael Bublé, com 0,0093%/dia).
+  * Faixas com mais de 1 bilhão de reproduções acumuladas que hoje possuem giro diário quase nulo ($< 0,01\%$), que são duas músicas de Natal (*"Rockin' Around the Christmas Tree"*, com 0,0031%/dia, e *"It's Beginning to Look a Lot like Christmas"*, de Michael Bublé, com 0,0093%/dia).
   * *Observação:* *"Shivers"* (Ed Sheeran) aparece com giro de 0% porque seu valor diário estava ausente (`NaN`) no dado bruto e foi preenchido com 0 na Parte 2. Isso reflete a imputação de nulos e não uma estagnação real de consumo.
 
 ---
@@ -93,12 +93,12 @@ A taxa percentual de giro diário $(\text{diario} / \text{total}) \times 100$ ev
 
 | Pergunta (Definida na Parte 1) | Operação Realizada | Principal Descoberta Obtida |
 | :--- | :--- | :--- |
-| **Dançabilidade e Energia no Topo** | Filtro booleano e média de rank | Apenas 18% têm alta dança e energia; o topo privilegia faixas melódicas e equilibradas. |
-| **Países e Gêneros em Destaque** | Agrupamento por frequência (`value_counts`) | EUA (52%) e Reino Unido (18%) dominam 70% do ranking; Pop e Indie Pop lideram. |
+| **Dançabilidade e Energia no Topo** | Filtro booleano e média de rank | 18% têm alta dança e energia, e esse perfil não se destaca no topo. |
+| **Países e Gêneros em Destaque** | Agrupamento por frequência (`value_counts`) | 88% de países de língua inglesa (EUA 52%, Reino Unido 18%); Pop e Indie Pop lideram. |
 | **Linha do Tempo (Antes de 2015)** | Percentual por ano de lançamento | 80% das faixas são de 2015 em diante; média é 2016.8; faixa mais antiga é de 1985 (Kate Bush). |
 | **Média Diária e Retenção** | Média aritmética e filtro $\ge 1\text{M}$ | Média de 504 mil streams/dia; 245 faixas continuam atraindo mais de 1 milhão por dia. |
 | **Volume Agregado por Artista** | `groupby('artista')['streams'].sum()` | Taylor Swift (39,78 bi) e The Weeknd (38,46 bi) são os artistas com maior volume agregado. |
-| **Índice de Rotação de Catálogo** | Cálculo da taxa percentual diário/total | Músicas virais recentes giram até 1,25%/dia; faixas antigas caem para menos de 0,01%/dia. |
+| **Índice de Rotação de Catálogo** | Cálculo da taxa percentual diário/total | Giro de até 1,25%/dia; entre as faixas com 1 bilhão ou mais, só duas natalinas ficam abaixo de 0,01%/dia. |
 
 ---
 
