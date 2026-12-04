@@ -15,8 +15,8 @@
 Este projeto foi desenvolvido como atividade prática da disciplina de **Banco de Dados 2**, cobrindo o ciclo completo de um pipeline de **Engenharia de Dados (ETL – *Extract, Transform, Load*)** e análise de dados sobre o ecossistema de streaming musical do **Spotify**.
 
 O trabalho utilizou dois conjuntos de dados reais originários da plataforma Kaggle:
-1. **Conjunto 1 (Top 100 All-Time):** Metadados qualitativos detalhados sobre características acústicas (dançabilidade, energia, valência, BPM, gênero, país e ano de lançamento).
-2. **Conjunto 2 (Top 2.500 Tracks):** Métricas de audiência: volume de streams totais acumulados e reproduções diárias.
+1. **Conjunto 1 (Top 100 All-Time):** Metadados qualitativos detalhados sobre características acústicas (dançabilidade, energia, valência, BPM, gênero, país e ano de lançamento). Fonte: [Spotify Global Hits and Artist Analytics](https://www.kaggle.com/datasets/emanfatima2/spotify-global-hits-and-artist-analytics).
+2. **Conjunto 2 (Top 2.500 Tracks):** Métricas de audiência: volume de streams totais acumulados e reproduções diárias. Fonte: [Spotify's Most Streamed Songs 2024-2026](https://www.kaggle.com/datasets/asmonline/spotify-song-performance-dataset).
 
 ---
 
@@ -86,7 +86,6 @@ Os dados são carregados dos próprios bancos: o Conjunto 2 transformado vem do 
 │
 ├── Relatório Trabalho Banco de Dados - Parte 1.pdf       # Entrega da Parte 1
 ├── Relatório Trabalho Banco de Dados - Parte 2.pdf       # Entrega da Parte 2
-├── Relatório Trabalho Banco de Dados - Parte 3.pdf       # Entrega da Parte 3
 ├── resolucao_exercicio_extracao.md                       # Texto de apoio da Parte 1
 ├── resolucao_exercicio_transformacao.md                  # Texto de apoio da Parte 2
 ├── resolucao_exercicio_operacoes.md                      # Texto de apoio da Parte 3
