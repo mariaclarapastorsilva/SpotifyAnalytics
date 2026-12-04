@@ -59,12 +59,9 @@ Os dados são carregados dos próprios bancos: o Conjunto 2 transformado vem do 
 
 ```text
 ├── dataset_1/                                            # Conjunto 1: Top 100 All-Time (Atributos Acústicos)
-│   ├── spotify_alltime_top100_songs.csv                  # ← usado no trabalho
-│   ├── spotify_wrapped_2025_top50_artists.csv            # extra, não usado (ver nota abaixo)
-│   └── spotify_wrapped_2025_top50_songs.csv              # extra, não usado
+│   └── spotify_alltime_top100_songs.csv                  # Dados do Conjunto 1
 ├── dataset_2/                                            # Conjunto 2: Top 2.500 Tracks (Streams Diários e Totais)
-│   ├── spotify_data.csv                                  # ← usado no trabalho
-│   └── spotify top songs data 2026.csv                   # extra, não usado
+│   └── spotify_data.csv                                  # Dados do Conjunto 2
 │
 ├── LICENSE                                               # Licença do repositório
 ├── README.md                                             # Documentação principal do projeto
@@ -92,7 +89,7 @@ Os dados são carregados dos próprios bancos: o Conjunto 2 transformado vem do 
 └── spotify_top100_documents.json                         # Cópia dos documentos do MongoDB (para mongoimport)
 ```
 
-> **Sobre os arquivos extras:** o trabalho usa **apenas dois conjuntos**: `dataset_1/spotify_alltime_top100_songs.csv` e `dataset_2/spotify_data.csv`. Os arquivos `spotify_wrapped_2025_*.csv` e `spotify top songs data 2026.csv` vieram junto no download do Kaggle e foram mantidos só como referência. Nenhum script os utiliza.
+> O trabalho usa **dois conjuntos de dados**: `dataset_1/spotify_alltime_top100_songs.csv` e `dataset_2/spotify_data.csv`.
 
 > **Arquivos gerados (não versionados):** `spotify_analytics.db` (banco SQLite) e `spotify_data_transformed.csv` são criados ao executar os scripts das Partes 1 e 2.
 
