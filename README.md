@@ -84,7 +84,12 @@ Os dados são carregados dos próprios bancos: o Conjunto 2 transformado vem do 
 ├── consultas_repositorio_mongodb.js                      # Evidência Parte 3: dados carregados no MongoDB
 ├── print_*.png                                           # Prints das execuções acima
 │
-├── historico/                                            # Entregas anteriores, substituídas pelo relatório final
+├── Relatório Trabalho Banco de Dados - Parte 1.pdf       # Entrega da Parte 1
+├── Relatório Trabalho Banco de Dados - Parte 2.pdf       # Entrega da Parte 2
+├── Relatório Trabalho Banco de Dados - Parte 3.pdf       # Entrega da Parte 3
+├── resolucao_exercicio_extracao.md                       # Texto de apoio da Parte 1
+├── resolucao_exercicio_transformacao.md                  # Texto de apoio da Parte 2
+├── resolucao_exercicio_operacoes.md                      # Texto de apoio da Parte 3
 └── spotify_top100_documents.json                         # Cópia dos documentos do MongoDB (para mongoimport)
 ```
 
