@@ -16,7 +16,7 @@ Na continuidade do projeto de Engenharia de Dados iniciado na Parte 1, examinamo
 ### A) Diagnóstico dos Dados Brutos (O que foi observado)
 1. **Coluna composta e malformada (`Songs & Artist`):** O nome do artista e o título da música encontram-se concatenados em uma única sequência de texto utilizando o delimitador `" - "`. Isso impede operações fundamentais de bancos de dados, como agrupamentos e indexações independentes por artista (`GROUP BY artista`), filtros específicos por faixa e ordenações por título.
 2. **Dados Ausentes e Incompletos (Valores Nulos):** Foram identificados valores nulos (`NaN`) na coluna quantitativa de reproduções diárias (`Daily`), como nas faixas *"Shivers"* de Ed Sheeran (linha 398) e *"F.N"* de Lil Tjay (linha 1795). A presença desses nulos impede operações aritméticas e pode quebrar pipelines analíticos.
-3. **Inconsistência de Tipos de Dados (*Type Inconsistency*):** A coluna de streams diários foi importada com tipo de ponto flutuante (`float64`) exibindo casas decimais artificiais (`.0`), e a coluna de streams totais carece de separação de milhar ou formatação compatível com valores monetários ou de audiência em escala de bilhões.
+3. **Tipo da coluna `Daily`:** No arquivo CSV os valores são inteiros, mas o Pandas lê a coluna como ponto flutuante (`float64`, exibindo `.0`) porque ela tem 2 campos vazios. A coluna `Streams` é lida como inteiro.
 4. **Ausência de Métricas Analíticas e de Negócio:** Os dados brutos apresentam apenas volumes absolutos (`Streams` e `Daily`). Não há indicadores derivados essenciais para o negócio de streaming musical, tais como o giro diário de catálogo (% de streams diários em relação ao estoque acumulado) e uma classificação categórica do perfil de longevidade de cada obra.
 
 ---
@@ -24,11 +24,11 @@ Na continuidade do projeto de Engenharia de Dados iniciado na Parte 1, examinamo
 ### B) Definição das Transformações (Alinhadas ao Slide 21 da Aula)
 Com base nas necessidades identificadas e nos exemplos fornecidos pelo docente no Slide 21 (*preencher dados nulos, formatar dados malformados, converter tipos de dados, renomear colunas, assegurar unicidade/não-nulos, gerar dados agregados*), foram definidas e implementadas as seguintes transformações:
 
-1. **Formatar dados malformados e desmembrar colunas:** Desmembramento da coluna mista `Songs & Artist` em duas novas colunas atômicas e estruturadas: `artista` (`artist`) e `titulo_musica` (`song_title`), aplicando remoção de espaços em branco marginais (`strip`).
+1. **Formatar dados malformados e desmembrar colunas:** Desmembramento (no último `" - "`) da coluna mista `Songs & Artist` em duas novas colunas atômicas e estruturadas: `artista` (`artist`) e `titulo_musica` (`song_title`), aplicando remoção de espaços em branco marginais (`strip`).
 2. **Tratamento de dados nulos (Preenchimento e asseguramento de não-nulos):** Substituição de valores ausentes (`NaN`) na coluna `Daily` por `0` (zero), indicando que a faixa não teve registros ativos de streaming no dia de apuração, garantindo que a base fique livre de campos nulos.
-3. **Conversão de tipos de dados (*Type Casting*):** Coerção estrita dos volumes de streams (`Streams` e `Daily`) para números inteiros de 64 bits (`int64`), eliminando notações decimais impróprias.
+3. **Conversão de tipos de dados (*Type Casting*):** Conversão dos volumes de streams (`Streams` e `Daily`) para números inteiros de 64 bits (`int64`), depois do preenchimento dos nulos.
 4. **Renomeação e padronização de colunas:** Adoção do padrão *snake_case* (`artista`, `titulo_musica`, `streams_totais`, `streams_diarios`).
-5. **Asseguramento de unicidade:** Remoção de registros 100% idênticos (mesmo artista, título, streams totais e diários). Nenhum registro idêntico foi encontrado. Os 26 nomes `artista - título` que se repetem foram **mantidos**, pois são versões distintas da mesma faixa (single, versão de álbum, remix) com volumes de streams diferentes. Exemplo: *Billie Eilish – Happier Than Ever* aparece com 1,39 bi e com 509 mi de streams.
+5. **Asseguramento de unicidade:** Remoção de registros 100% idênticos (mesmo artista, título, streams totais e diários). Nenhum registro idêntico foi encontrado. Os 26 nomes `artista - título` que se repetem foram **mantidos**, porque os volumes de streams são diferentes. A base não informa a versão de cada faixa. Exemplo: *Billie Eilish – Happier Than Ever* aparece com 1,39 bi e com 509 mi de streams.
 6. **Enriquecimento e Regras de Negócio (Geração de Métricas Agregadas):**
    * **Taxa de Giro Diário (`taxa_giro_diario_pct`):** Métrica percentual calculada pela fórmula:
      $$\text{taxa\_giro\_diario\_pct} = \left(\frac{\text{streams\_diarios}}{\text{streams\_totais}}\right) \times 100$$
@@ -96,7 +96,9 @@ def executar_transformacao():
     df = df_raw.copy()
 
     print("\n[2] Desmembrando coluna composta 'Songs & Artist'...")
-    split_cols = df["Songs & Artist"].str.split(" - ", n=1, expand=True)
+    # separa no último " - " (há artista que contém " - " no nome);
+    # um valor terminado em " -" é um artista sem título
+    split_cols = df["Songs & Artist"].str.replace(r" -$", " - ", regex=True).str.rsplit(" - ", n=1, expand=True)
     df["artista"] = split_cols[0].fillna("Desconhecido").str.strip()
     df["titulo_musica"] = split_cols[1].fillna("Faixa Sem Título").str.strip()
     df["titulo_musica"] = df["titulo_musica"].replace("", "Faixa Sem Título")
@@ -115,8 +117,8 @@ def executar_transformacao():
     nomes_repetidos = df.duplicated(subset=["artista", "titulo_musica"]).sum()
     print(f"    -> Registros 100% idênticos removidos: {duplicatas_exatas}")
     print(f"    -> Nomes 'artista - título' repetidos mantidos: {nomes_repetidos}")
-    print("       (são versões distintas da mesma faixa — single, álbum, remix —")
-    print("        com volumes de streams diferentes, portanto registros válidos)")
+    print("       (mantidos porque os volumes de streams diferem; a base não")
+    print("        informa a versão de cada faixa)")
 
     print("\n[6] Aplicando regras de negócio e métricas derivadas...")
     df["taxa_giro_diario_pct"] = ((df["streams_diarios"] / df["streams_totais"]) * 100).round(4)
@@ -168,7 +170,7 @@ if __name__ == "__main__":
 Conforme solicitado nas instruções, apresentamos abaixo as duas capturas de tela do computador demonstrando, de forma direta e comparável, os registros em seu estado bruto e, em seguida, os mesmos registros exatos após o pipeline de transformação.
 
 ### Imagem 1: Amostra dos Dados Brutos (Raw Data)
-A imagem abaixo exibe o terminal do computador com a execução do script `print_dados_brutos.py`, evidenciando a coluna concatenada `Songs & Artist`, a notação imprópria de ponto flutuante na coluna `Daily` e a presença de dados faltantes (`NaN` nas linhas 398 e 1795):
+A imagem abaixo exibe o terminal do computador com a execução do script `print_dados_brutos.py`, evidenciando a coluna concatenada `Songs & Artist`, a coluna `Daily` lida como decimal pelo Pandas e a presença de dados faltantes (`NaN` nas linhas 398 e 1795):
 
 ![Amostra dos Dados Brutos](print_1_dados_brutos.png)
 
@@ -187,7 +189,7 @@ A imagem abaixo exibe o terminal do computador com a execução do script `print
 | :--- | :--- | :--- | :--- |
 | **Identificação da Obra** | Coluna única `'The Weeknd - Blinding Lights'` | Colunas atômicas: `artista: 'The Weeknd'` e `titulo_musica: 'Blinding Lights'` | Permite agrupamento por artista (`GROUP BY`) e buscas relacionais diretas por faixa. |
 | **Integridade de Nulos** | Linhas com valor `NaN` em `Daily` (ex: linhas 398 e 1795) | Valores nulos preenchidos com `0` (zero) de forma padronizada | Evita quebra de pipelines, falhas de inserção e erros de cálculo em consultas SQL. |
-| **Tipagem Numérica** | `Daily` com decimais artificiais (`1619447.0`) | Tipo inteiro estrito de 64 bits (`int64`: `1619447`) | Economia de memória e integridade de tipos matemáticos. |
+| **Tipagem Numérica** | `Daily` lida pelo Pandas como decimal (`1619447.0`) | Tipo inteiro estrito de 64 bits (`int64`: `1619447`) | Economia de memória e integridade de tipos matemáticos. |
 | **Giro de Catálogo** | Inexistente (apenas contadores absolutos) | Coluna calculada `taxa_giro_diario_pct` (ex: `0.0363%`) | Avalia a longevidade e velocidade diária de retenção de ouvintes. |
 | **Segmentação de Negócio** | Inexistente | Coluna categórica `classificacao_catalogo` (*Mega Hit Histórico*, *Alta Rotação*, etc.) | Facilita a tomada de decisão para campanhas promocionais e relatórios executivos. |
-| **Persistência** | Arquivo CSV bruto com caracteres especiais | Arquivo limpo `spotify_data_transformed.csv` e tabela `spotify_transformed_streams` no SQLite | Dados prontos para consumo por ferramentas de BI, dashboards e APIs. |
+| **Persistência** | Arquivo CSV bruto | Arquivo limpo `spotify_data_transformed.csv` e tabela `spotify_transformed_streams` no SQLite | Dados prontos para as consultas e análises da Parte 3. |
