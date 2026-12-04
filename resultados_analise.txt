@@ -1,0 +1,72 @@
+================================================================================
+OPERAÇÕES E GERAÇÃO DE CONHECIMENTOS (PARTE 3)
+================================================================================
+Conjunto 1 lido de: MongoDB (spotify_nosql.top100_songs) | 100 documentos
+Conjunto 2 lido de: SQLite (spotify_analytics.db / spotify_transformed_streams) | 2500 registros
+
+--- CONJUNTO 1: TOP 100 HISTÓRICO ---
+
+1. Dançabilidade > 0.7 e energia > 0.65
+   * Músicas que atendem aos dois cortes: 18 de 100
+   * Posição média: #58.0 | demais: #48.9 | geral: #50.5
+   * Posição mediana: #60.5
+   * No Top 10: 0 (0% do Top 10; no Top 100 são 18%)
+   * No Top 20: 1 (5% do Top 20; no Top 100 são 18%)
+   * No Top 50: 8 (16% do Top 50; no Top 100 são 18%)
+   * No Top 20: Senorita
+   * BPM mediano do Top 100: 107
+
+2. Países e gêneros
+   * País USA: 52
+   * País UK: 18
+   * País Canada: 8
+   * País Australia: 5
+   * País South Korea: 3
+   * Somente países de língua inglesa: 88 de 100
+   * Gênero Pop: 17
+   * Gênero Indie Pop: 12
+   * Gênero Alt Rock: 7
+   * Gênero Hip-Hop: 7
+   * Gênero Synth-Pop: 6
+   * Músicas com 'pop' no rótulo de gênero (inclui Electropop): 73
+
+3. Ano de lançamento (corte: 2015)
+   * A partir de 2015: 80 | antes: 20
+   * Ano médio: 2016.8 | mediano: 2018.5
+   * Mais antiga: 'Running Up That Hill' (Kate Bush, 1985)
+
+--- CONJUNTO 2: STREAMS TOTAIS E DIÁRIOS ---
+   * Menor total de streams na base: 505,249,124
+
+4. Streams diários
+   * Média: 504,063 | mediana: 376,330
+   * Faixas com 1,000,000 ou mais por dia: 245
+     - Jimin - 'Who': 7,553,534
+     - Billie Eilish - 'BIRDS OF A FEATHER': 7,194,182
+     - Teddy Swims - 'Lose Control': 7,082,537
+
+5. Artistas com maior total acumulado (soma por artista)
+   * Taylor Swift: 39,782,835,766 streams em 42 faixas
+   * The Weeknd: 38,458,817,140 streams em 26 faixas
+   * Bad Bunny: 33,999,724,737 streams em 36 faixas
+   * Drake: 33,073,789,969 streams em 33 faixas
+   * Ed Sheeran: 32,534,029,810 streams em 23 faixas
+
+6. Giro diário (streams diários / streams totais x 100)
+   * Giro mediano: 0.0450%/dia
+   * Maiores giros:
+     - Jimin - 'Who': 1.2506%/dia (diário 7,553,534; total 603,979,423)
+     - Chappell Roan - 'Good Luck, Babe!': 0.7257%/dia (diário 5,123,739; total 706,042,525)
+     - Billie Eilish - 'BIRDS OF A FEATHER': 0.6673%/dia (diário 7,194,182; total 1,078,055,969)
+   * Faixas com 1 bilhão ou mais e giro abaixo de 0.01%/dia: 2
+     - Xmas Classics - 'Rockin' Around the Christmas Tree': 0.0031%/dia (diário 31,944; total 1,014,297,300)
+     - Michael Bublé - 'It's Beginning to Look a Lot like Christmas': 0.0093%/dia (diário 93,353; total 1,004,206,155)
+   * Faixas fora da comparação por diário ausente: 2
+
+   Classificação por regras (heurística definida na Parte 2):
+   * Catálogo Estável: 1300
+   * Reprodução Residual: 955
+   * Alta Rotação Contemporânea: 233
+   * Mega Hit Histórico: 12
+
+================================================================================

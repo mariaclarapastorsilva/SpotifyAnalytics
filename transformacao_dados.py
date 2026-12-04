@@ -36,7 +36,9 @@ def executar_transformacao():
     df = df_raw.copy()
 
     print("\n[2] Desmembrando coluna composta 'Songs & Artist'...")
-    split_cols = df["Songs & Artist"].str.split(" - ", n=1, expand=True)
+    # separa no último " - " (há artista que contém " - " no nome);
+    # um valor terminado em " -" é um artista sem título
+    split_cols = df["Songs & Artist"].str.replace(r" -$", " - ", regex=True).str.rsplit(" - ", n=1, expand=True)
     df["artista"] = split_cols[0].fillna("Desconhecido").str.strip()
     df["titulo_musica"] = split_cols[1].fillna("Faixa Sem Título").str.strip()
     df["titulo_musica"] = df["titulo_musica"].replace("", "Faixa Sem Título")
@@ -55,8 +57,8 @@ def executar_transformacao():
     nomes_repetidos = df.duplicated(subset=["artista", "titulo_musica"]).sum()
     print(f"    -> Registros 100% idênticos removidos: {duplicatas_exatas}")
     print(f"    -> Nomes 'artista - título' repetidos mantidos: {nomes_repetidos}")
-    print("       (são versões distintas da mesma faixa — single, álbum, remix —")
-    print("        com volumes de streams diferentes, portanto registros válidos)")
+    print("       (mantidos porque os volumes de streams diferem; a base não")
+    print("        informa a versão de cada faixa)")
 
     print("\n[6] Aplicando regras de negócio e métricas derivadas...")
     df["taxa_giro_diario_pct"] = ((df["streams_diarios"] / df["streams_totais"]) * 100).round(4)

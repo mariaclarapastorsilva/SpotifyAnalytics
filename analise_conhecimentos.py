@@ -1,15 +1,19 @@
 """
 Parte 3 - Execução de operações para obtenção de novos conhecimentos.
 
-Repositórios usados (os mesmos bancos carregados nas Partes 1 e 2):
+Repositórios usados:
   * Conjunto 2 (dados transformados): SQLite, tabela 'spotify_transformed_streams'
-    gravada por transformacao_dados.py. Escolhido por ser relacional, sem servidor
-    e adequado às agregações (SUM, AVG, COUNT, GROUP BY) das perguntas 4 a 6.
+    gravada por transformacao_dados.py.
   * Conjunto 1: MongoDB, banco 'spotify_nosql', coleção 'top100_songs'
     carregada por extracao_dados.py. Se o servidor não estiver ativo, usa a cópia
     'spotify_top100_documents.json' (mesmos documentos) e avisa no terminal.
 
+Método: estatística descritiva (filtros, contagens, médias, medianas, somas por
+grupo e uma razão percentual) com Pandas. Não foram usados testes de hipótese
+nem modelos de inteligência artificial.
+
 Ordem de execução: extracao_dados.py -> transformacao_dados.py -> analise_conhecimentos.py
+A saída também é gravada em 'resultados_analise.txt'.
 """
 import json
 import os
@@ -21,7 +25,28 @@ import pandas as pd
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CAMINHO_DB = os.path.join(BASE_DIR, "spotify_analytics.db")
 CAMINHO_JSON = os.path.join(BASE_DIR, "spotify_top100_documents.json")
+CAMINHO_RESULTADOS = os.path.join(BASE_DIR, "resultados_analise.txt")
 MONGO_URI = "mongodb://localhost:27017/"
+
+# Parâmetros das análises
+LIMITE_DANCA = 0.70
+LIMITE_ENERGIA = 0.65
+ANO_CORTE = 2015
+LIMITE_DIARIO = 1_000_000
+LIMITE_TOTAL_ESTAGNADAS = 1_000_000_000
+LIMITE_GIRO_BAIXO = 0.01  # % ao dia
+
+# Valores de 'artist_country' formados apenas por países de língua inglesa predominante
+PAISES_ANGLOFONOS = ["USA", "UK", "Canada", "Australia", "New Zealand", "Ireland",
+                     "USA/UK", "NZ/USA"]
+
+_linhas = []
+
+
+def exibir(texto=""):
+    """Imprime no terminal e guarda a linha para o arquivo de resultados."""
+    print(texto)
+    _linhas.append(texto)
 
 
 def carregar_conjunto_1():
@@ -48,6 +73,7 @@ def carregar_conjunto_1():
         "artist.country": "artist_country",
         "audio_features.danceability": "danceability",
         "audio_features.energy": "energy",
+        "audio_features.bpm": "bpm",
     })
     return df, origem
 
@@ -68,75 +94,95 @@ def carregar_conjunto_2():
     return df, "SQLite (spotify_analytics.db / spotify_transformed_streams)"
 
 
+def analisar_conjunto_1(df):
+    exibir("\n--- CONJUNTO 1: TOP 100 HISTÓRICO ---")
+
+    filtro = (df["danceability"] > LIMITE_DANCA) & (df["energy"] > LIMITE_ENERGIA)
+    altos, demais = df[filtro], df[~filtro]
+    exibir(f"\n1. Dançabilidade > {LIMITE_DANCA} e energia > {LIMITE_ENERGIA}")
+    exibir(f"   * Músicas que atendem aos dois cortes: {len(altos)} de {len(df)}")
+    exibir(f"   * Posição média: #{altos['alltime_rank'].mean():.1f} | demais: "
+           f"#{demais['alltime_rank'].mean():.1f} | geral: #{df['alltime_rank'].mean():.1f}")
+    exibir(f"   * Posição mediana: #{altos['alltime_rank'].median():.1f}")
+    for k in (10, 20, 50):
+        n = int((altos["alltime_rank"] <= k).sum())
+        exibir(f"   * No Top {k}: {n} ({n / k:.0%} do Top {k}; no Top 100 são {len(altos)}%)")
+    exibir("   * No Top 20: " + ", ".join(altos[altos["alltime_rank"] <= 20]["song_title"]))
+    exibir(f"   * BPM mediano do Top 100: {df['bpm'].median():.0f}")
+
+    exibir("\n2. Países e gêneros")
+    for pais, qtd in df["artist_country"].value_counts().head(5).items():
+        exibir(f"   * País {pais}: {qtd}")
+    anglofonos = int(df["artist_country"].isin(PAISES_ANGLOFONOS).sum())
+    exibir(f"   * Somente países de língua inglesa: {anglofonos} de {len(df)}")
+    for genero, qtd in df["primary_genre"].value_counts().head(5).items():
+        exibir(f"   * Gênero {genero}: {qtd}")
+    com_pop = int(df["primary_genre"].str.contains("pop", case=False).sum())
+    exibir(f"   * Músicas com 'pop' no rótulo de gênero (inclui Electropop): {com_pop}")
+
+    antes = int((df["release_year"] < ANO_CORTE).sum())
+    antiga = df.sort_values("release_year").iloc[0]
+    exibir(f"\n3. Ano de lançamento (corte: {ANO_CORTE})")
+    exibir(f"   * A partir de {ANO_CORTE}: {len(df) - antes} | antes: {antes}")
+    exibir(f"   * Ano médio: {df['release_year'].mean():.1f} | mediano: {df['release_year'].median():.1f}")
+    exibir(f"   * Mais antiga: '{antiga['song_title']}' ({antiga['artist']}, {antiga['release_year']})")
+
+
+def linha_giro(r):
+    return (f"     - {r['artista']} - '{r['titulo_musica']}': {r['taxa_giro_diario_pct']:.4f}%/dia "
+            f"(diário {int(r['streams_diarios']):,}; total {int(r['streams_totais']):,})")
+
+
+def analisar_conjunto_2(df):
+    exibir("\n--- CONJUNTO 2: STREAMS TOTAIS E DIÁRIOS ---")
+    exibir(f"   * Menor total de streams na base: {int(df['streams_totais'].min()):,}")
+
+    exibir("\n4. Streams diários")
+    exibir(f"   * Média: {df['streams_diarios'].mean():,.0f} | mediana: {df['streams_diarios'].median():,.0f}")
+    exibir(f"   * Faixas com {LIMITE_DIARIO:,} ou mais por dia: {int((df['streams_diarios'] >= LIMITE_DIARIO).sum())}")
+    for _, r in df.sort_values("streams_diarios", ascending=False).head(3).iterrows():
+        exibir(f"     - {r['artista']} - '{r['titulo_musica']}': {int(r['streams_diarios']):,}")
+
+    exibir("\n5. Artistas com maior total acumulado (soma por artista)")
+    top = df.groupby("artista")["streams_totais"].agg(["sum", "count"]).sort_values("sum", ascending=False).head(5)
+    for artista, r in top.iterrows():
+        exibir(f"   * {artista}: {int(r['sum']):,} streams em {int(r['count'])} faixas")
+
+    exibir("\n6. Giro diário (streams diários / streams totais x 100)")
+    exibir(f"   * Giro mediano: {df['taxa_giro_diario_pct'].median():.4f}%/dia")
+    exibir("   * Maiores giros:")
+    for _, r in df.sort_values("taxa_giro_diario_pct", ascending=False).head(3).iterrows():
+        exibir(linha_giro(r))
+
+    # Faixas com diário = 0 vieram de valor ausente e ficam fora desta comparação
+    grandes = df[(df["streams_totais"] >= LIMITE_TOTAL_ESTAGNADAS) & (df["streams_diarios"] > 0)]
+    baixos = grandes[grandes["taxa_giro_diario_pct"] < LIMITE_GIRO_BAIXO].sort_values("taxa_giro_diario_pct")
+    exibir(f"   * Faixas com 1 bilhão ou mais e giro abaixo de {LIMITE_GIRO_BAIXO}%/dia: {len(baixos)}")
+    for _, r in baixos.iterrows():
+        exibir(linha_giro(r))
+    exibir(f"   * Faixas fora da comparação por diário ausente: {int((df['streams_diarios'] == 0).sum())}")
+
+    exibir("\n   Classificação por regras (heurística definida na Parte 2):")
+    for classe, qtd in df["classificacao_catalogo"].value_counts().items():
+        exibir(f"   * {classe}: {qtd}")
+
+
 def executar_analise():
-    print("=" * 80)
-    print("OPERAÇÕES ESTATÍSTICAS E GERAÇÃO DE CONHECIMENTOS (PARTE 3)")
-    print("=" * 80)
+    exibir("=" * 80)
+    exibir("OPERAÇÕES E GERAÇÃO DE CONHECIMENTOS (PARTE 3)")
+    exibir("=" * 80)
 
     df1, origem1 = carregar_conjunto_1()
     df2, origem2 = carregar_conjunto_2()
-    print(f"Conjunto 1 lido de: {origem1} | {len(df1)} documentos")
-    print(f"Conjunto 2 lido de: {origem2} | {len(df2)} registros")
+    exibir(f"Conjunto 1 lido de: {origem1} | {len(df1)} documentos")
+    exibir(f"Conjunto 2 lido de: {origem2} | {len(df2)} registros")
 
-    print("\n--- CONJUNTO 1: ANÁLISE DE ATRIBUTOS ACÚSTICOS E SUCESSO HISTÓRICO ---")
+    analisar_conjunto_1(df1)
+    analisar_conjunto_2(df2)
+    exibir("\n" + "=" * 80)
 
-    altos = df1[(df1['danceability'] > 0.70) & (df1['energy'] > 0.65)]
-    print(f"\n1. Faixas com Alta Dançabilidade (> 0.70) e Alta Energia (> 0.65):")
-    print(f"   * Total: {len(altos)} de 100 músicas ({len(altos)}%).")
-    print(f"   * Posição média dessas faixas no ranking: #{altos['alltime_rank'].mean():.1f}")
-    print(f"   * Posição média geral do ranking: #{df1['alltime_rank'].mean():.1f}")
-    top20 = altos[altos['alltime_rank'] <= 20]
-    nomes_top20 = ", ".join(top20['song_title'])
-    print(f"   * Presença no Top 20: {len(top20)} faixa(s) ({nomes_top20}).")
-    print("   -> Conclusão: Músicas puramente dançantes/enérgicas NÃO garantem o topo. O público histórico prefere faixas melódicas e equilibradas.")
-
-    print(f"\n2. Destaque Geográfico e de Gêneros:")
-    top_paises = df1['artist_country'].value_counts().head(5)
-    print("   * Top 5 Países:")
-    for pais, qtd in top_paises.items():
-        print(f"     - {pais}: {qtd} músicas ({qtd}%)")
-    top_generos = df1['primary_genre'].value_counts().head(5)
-    print("   * Top 5 Gêneros:")
-    for gen, qtd in top_generos.items():
-        print(f"     - {gen}: {qtd} músicas ({qtd}%)")
-
-    antes_2015 = len(df1[df1['release_year'] < 2015])
-    pos_2015 = len(df1[df1['release_year'] >= 2015])
-    print(f"\n3. Linha do Tempo dos Maiores Sucessos:")
-    print(f"   * Lançadas a partir de 2015: {pos_2015} faixas ({pos_2015}%)")
-    print(f"   * Lançadas antes de 2015: {antes_2015} faixas ({antes_2015}%)")
-    print(f"   * Ano médio de lançamento: {df1['release_year'].mean():.1f}")
-    mais_antiga = df1.sort_values('release_year').iloc[0]
-    print(f"   * Música mais antiga no Top 100: '{mais_antiga['song_title']}' ({mais_antiga['artist']}, {mais_antiga['release_year']}).")
-
-    print("\n--- CONJUNTO 2: ANÁLISE DE AUDIÊNCIA DIÁRIA, CATÁLOGO E LONGEVIDADE ---")
-
-    media_diaria = df2['streams_diarios'].mean()
-    milhao_dia = df2[df2['streams_diarios'] >= 1_000_000]
-    print(f"\n1. Média Diária de Streams e Longevidade:")
-    print(f"   * Média geral diária entre as {len(df2):,} faixas: {media_diaria:,.0f} streams/dia.")
-    print(f"   * Faixas de Alta Rotação (>= 1 Milhão/dia): {len(milhao_dia)} músicas.")
-    print("   * Top 3 faixas com maior consumo diário:")
-    for _, r in df2.sort_values('streams_diarios', ascending=False).head(3).iterrows():
-        print(f"     - {r['artista']} - '{r['titulo_musica']}': {int(r['streams_diarios']):,} streams/dia (Total: {int(r['streams_totais']):,})")
-
-    print(f"\n2. Artistas com Maior Volume Total Agregado no Ranking:")
-    top_art = df2.groupby('artista')['streams_totais'].agg(['sum', 'count']).sort_values('sum', ascending=False).head(5)
-    for art, row in top_art.iterrows():
-        print(f"   * {art}: {row['sum']:,.0f} streams totais somando {row['count']} faixas.")
-
-    print(f"\n3. Índice de Rotação de Catálogo (Giro Diário):")
-    alta_rot = df2[df2['streams_totais'] >= 500_000_000].sort_values('taxa_giro_diario_pct', ascending=False).head(3)
-    print("   * Faixas em Alta Aceleração (Maior % de giro diário sobre o acumulado):")
-    for _, r in alta_rot.iterrows():
-        print(f"     - {r['artista']} - '{r['titulo_musica']}': giro de {r['taxa_giro_diario_pct']:.4f}%/dia (Diário: {int(r['streams_diarios']):,})")
-
-    estagnadas = df2[df2['streams_totais'] >= 1_000_000_000].sort_values('taxa_giro_diario_pct', ascending=True).head(3)
-    print("   * Faixas com Grande Volume Histórico mas Estagnadas no Consumo Diário:")
-    for _, r in estagnadas.iterrows():
-        print(f"     - {r['artista']} - '{r['titulo_musica']}': giro de {r['taxa_giro_diario_pct']:.4f}%/dia (Diário: {int(r['streams_diarios']):,})")
-
-    print("\n" + "=" * 80)
+    with open(CAMINHO_RESULTADOS, "w", encoding="utf-8") as f:
+        f.write("\n".join(_linhas) + "\n")
 
 
 if __name__ == "__main__":

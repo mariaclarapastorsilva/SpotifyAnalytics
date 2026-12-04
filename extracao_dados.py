@@ -35,8 +35,11 @@ def etl_relacional_sqlite():
         reader = csv.DictReader(f)
         for row in reader:
             raw_title = row.get("Songs & Artist", "")
+            # separa no último " - " (há artista que contém " - " no nome)
             if " - " in raw_title:
-                artist, song = raw_title.split(" - ", 1)
+                artist, song = raw_title.rsplit(" - ", 1)
+            elif raw_title.endswith(" -"):
+                artist, song = raw_title[:-2], "Faixa Sem Título"
             else:
                 artist, song = "Desconhecido", raw_title
 

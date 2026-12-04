@@ -13,7 +13,7 @@ print("=" * 92)
 print("\n[DIAGNÓSTICO E OBSERVAÇÃO DOS DADOS BRUTOS]")
 print("1. Coluna mista 'Songs & Artist': Artista e música concatenados com hífen ' - ' (desnormalizado).")
 print("2. Dados ausentes / Nulos: 2 ocorrências de valores 'NaN' identificados na coluna 'Daily'.")
-print("3. Inconsistência de Tipos: 'Daily' com notação float (.0) e 'Streams' sem separação estruturada.")
+print("3. Tipos: o Pandas lê 'Daily' como decimal (float64, '.0') por causa das células vazias.")
 print("4. Ausência de indicadores de negócio derivados para análise de longevidade e rotação musical.")
 
 print("\n[AMOSTRA 1: PRIMEIROS 8 REGISTROS BRUTOS DO DATASET]")
