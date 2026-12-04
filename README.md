@@ -83,9 +83,6 @@ Os dados são carregados dos próprios bancos: o Conjunto 2 transformado vem do 
 │
 ├── Relatório Trabalho Banco de Dados - Parte 1.pdf       # Entrega da Parte 1
 ├── Relatório Trabalho Banco de Dados - Parte 2.pdf       # Entrega da Parte 2
-├── resolucao_exercicio_extracao.md                       # Texto de apoio da Parte 1
-├── resolucao_exercicio_transformacao.md                  # Texto de apoio da Parte 2
-├── resolucao_exercicio_operacoes.md                      # Texto de apoio da Parte 3
 └── spotify_top100_documents.json                         # Cópia dos documentos do MongoDB (para mongoimport)
 ```
 
