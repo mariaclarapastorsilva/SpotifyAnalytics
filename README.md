@@ -10,7 +10,7 @@
 
 📄 **Relatório final (Partes 1, 2 e 3 em um só documento):** [Relatorio_Final_Spotify_Analytics.pdf](Relatorio_Final_Spotify_Analytics.pdf) ([Word](Relatorio_Final_Spotify_Analytics.docx))
 
-🖥️ **Slides da apresentação:** [PDF](Slides%20Apresenta%C3%A7%C3%A3o%20-%20Spotify%20Streaming%20Analitycs.pdf)
+🖥️ **Slides da apresentação:** [PDF](Slides%20Apresenta%C3%A7%C3%A3o%20-%20Spotify%20Streaming%20Analytics.pdf)
 
 ## 📖 1. Contexto do Projeto
 
@@ -68,7 +68,7 @@ Os dados são carregados dos próprios bancos: o Conjunto 2 transformado vem do 
 ├── LICENSE                                               # Licença do repositório
 ├── README.md                                             # Documentação principal do projeto
 ├── Relatorio_Final_Spotify_Analytics.pdf / .docx         # Relatório final unificado
-├── Slides Apresentação - Spotify Streaming Analitycs.pdf # Slides da apresentação
+├── Slides Apresentação - Spotify Streaming Analytics.pdf # Slides da apresentação
 │
 ├── extracao_dados.py                                     # Parte 1: Extração e Carga (SQLite + MongoDB)
 ├── transformacao_dados.py                                # Parte 2: Pipeline de Transformação (Pandas → SQLite)
