@@ -10,6 +10,8 @@
 
 📄 **Relatório final (Partes 1, 2 e 3 em um só documento):** [Relatorio_Final_Spotify_Analytics.pdf](Relatorio_Final_Spotify_Analytics.pdf) ([Word](Relatorio_Final_Spotify_Analytics.docx))
 
+🎥 [**Link para o vídeo de apresentação**](https://drive.google.com/drive/folders/1PrYy5Ieq1jErphxIY5bofghduSViTdfW?usp=sharing)
+
 🖥️ **Slides da apresentação:** [PDF](Slides%20Apresenta%C3%A7%C3%A3o%20-%20Spotify%20Streaming%20Analytics.pdf)
 
 ## 📖 1. Contexto do Projeto
